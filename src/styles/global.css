@@ -16,17 +16,48 @@
    ------------------------------------------------------------------------ */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f2e6da, #16171a);
-  --surface: light-dark(#fbf6f0, #1d1f23);
-  --card: light-dark(#fff, #24262b);
-  --fg: light-dark(#111, #f2e6da);
-  --muted: light-dark(#4a443e, #b9b2a9);
-  --line: light-dark(#111, #c9c2b8);
-  --soft: light-dark(#d9cdbf, #34363c);
-  --accent: light-dark(#c40d0d, #ff6b6b);
-  --ink: light-dark(#111, #d9d4cd);
-  --logo-detail: light-dark(#111, #d9d4cd);
-  --logo-text: light-dark(#111, #fff);
+  --bg: #f2e6da;
+  --surface: #fbf6f0;
+  --card: #fff;
+  --fg: #111;
+  --muted: #4a443e;
+  --line: #111;
+  --soft: #d9cdbf;
+  --accent: #c40d0d;
+  --ink: #111;
+  --logo-detail: #111;
+  --logo-text: #111;
+}
+/* Without light-dark() (before 2024): the same pairs by media query. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --surface: #1d1f23;
+    --card: #24262b;
+    --fg: #f2e6da;
+    --muted: #b9b2a9;
+    --line: #c9c2b8;
+    --soft: #34363c;
+    --accent: #ff6b6b;
+    --ink: #d9d4cd;
+    --logo-detail: #d9d4cd;
+    --logo-text: #fff;
+  }
+}
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(#f2e6da, #16171a);
+    --surface: light-dark(#fbf6f0, #1d1f23);
+    --card: light-dark(#fff, #24262b);
+    --fg: light-dark(#111, #f2e6da);
+    --muted: light-dark(#4a443e, #b9b2a9);
+    --line: light-dark(#111, #c9c2b8);
+    --soft: light-dark(#d9cdbf, #34363c);
+    --accent: light-dark(#c40d0d, #ff6b6b);
+    --ink: light-dark(#111, #d9d4cd);
+    --logo-detail: light-dark(#111, #d9d4cd);
+    --logo-text: light-dark(#111, #fff);
+  }
 }
 
 @theme inline {
@@ -122,7 +153,11 @@ p { text-wrap: pretty; }
       radial-gradient(circle at .8rem 46%, var(--screw) 0 2.5px, transparent 3px),
       radial-gradient(circle at calc(100% - .75rem) 56%, var(--screw) 0 2.5px, transparent 3px);
     box-shadow: 0 4px 0 var(--edge);
-    transition: background-color .2s, color .2s, translate .1s, box-shadow .1s;
+    translate: 0;
+    transition: background-color .2s, color .2s, box-shadow .1s;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn { transition: background-color .2s, color .2s, translate .1s, box-shadow .1s; }
   }
   /* Hover lifts the plate off its edge, a press pushes it down. */
   .btn:hover { translate: 0 -2px; box-shadow: 0 6px 0 var(--edge), 0 10px 14px -6px rgb(0 0 0 / .35); }
@@ -201,6 +236,8 @@ p { text-wrap: pretty; }
   /* The hex clips the focus outline, so focus turns the nut red as well. */
   .nakretka-link:hover, .nakretka-link:focus-visible { background: var(--color-red); color: var(--color-black); }
   @media (forced-colors: active) {
+    .pas { background: none; height: 0; border-block-start: .5rem solid CanvasText; }
+    .btn-red { outline: 2px solid ButtonText; outline-offset: -2px; }
     .nakretka-link { clip-path: none; }
     .nakretka-link:focus-visible { outline: 3px solid CanvasText; }
   }
@@ -360,7 +397,7 @@ p { text-wrap: pretty; }
 }
 
 @keyframes miejsce-in { from { translate: calc(-100% - 3rem) 0; rotate: -8deg; } }
-@keyframes druk { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes druk { from { clip-path: inset(-4px 100% -4px -4px); } to { clip-path: inset(-4px); } }
 @keyframes zawieszenie {
   from { translate: 0 3rem; rotate: calc(var(--tilt, 0deg) - 6deg); opacity: 0; }
   55% { translate: 0 0; rotate: calc(var(--tilt, 0deg) + 2.5deg); opacity: 1; }

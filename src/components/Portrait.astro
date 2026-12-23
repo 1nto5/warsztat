@@ -20,8 +20,8 @@ const img = await getImage({ src, width: 464, height: 464, format: "webp" });
     </clipPath>
   </defs>
   <circle cx="160" cy="176" r="112" style="fill:var(--surface)"></circle>
-  <path style="fill:#ff1616" d="M22 190 C 30 40 290 40 298 190 C 270 70 50 70 22 190 Z"></path>
+  <path style="fill:var(--color-red)" d="M22 190 C 30 40 290 40 298 190 C 270 70 50 70 22 190 Z"></path>
   <image href={img.src} x="44" y="56" width="232" height="232" clip-path={`url(#portret-${id})`} preserveAspectRatio="xMidYMid slice"></image>
-  <path style="fill:#ff1616" d="M40 300 C 100 322 190 320 290 290 C 200 312 110 316 40 294 Z"></path>
+  <path style="fill:var(--color-red)" d="M40 300 C 100 322 190 320 290 290 C 200 312 110 316 40 294 Z"></path>
   <path style="fill:var(--ink)" d="M30 268 C 44 280 60 288 78 292 C 62 292 44 286 30 276 Z"></path>
 </svg>
