@@ -324,7 +324,7 @@ body {
 .lift { width: min(60rem, 94vw); height: auto; max-height: calc(100svh - 10rem); overflow: visible; }
 /* A phone gets the tall lift (LiftScene `pion`): as high as the screen
    allows, the call button under it, the place label above. */
-.lift-pion { display: none; --wznios: -820px; }
+.lift-pion { display: none; --wznios: -620px; }
 @media (width < 40rem) {
   .stage { padding-top: 3.75rem; }
   .stage > .btn-red { order: 1; }

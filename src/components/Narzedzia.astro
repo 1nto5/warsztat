@@ -25,7 +25,21 @@ interface Item {
   turn: number;
 }
 
-const items: Item[] = [
+/** The tall phone lift (LiftScene `pion`): spread over the space under the
+ *  raised car, each starting just under the floor; the higher a tool ends,
+ *  the later it rises, so it never catches up with the car. */
+const pionowe: Item[] = (
+  [
+  { t: "klucz", x: 170, y: -370, rot: 25, s: 0.9, a: 50, b: 92, dy: 0, turn: -200 },
+  { t: "nakretka", x: 430, y: -300, s: 0.8, a: 40, b: 88, dy: 0, turn: -240 },
+  { t: "kolo", x: 640, y: -330, s: 1.05, a: 45, b: 90, dy: 0, turn: -300 },
+  { t: "srubokret", x: 250, y: -80, rot: -20, s: 1, a: 25, b: 75, dy: 0, turn: 160 },
+  { t: "klucz", x: 540, y: -110, rot: -35, s: 0.75, a: 30, b: 78, dy: 0, turn: 220 },
+  { t: "mlotek", x: 390, y: 110, rot: 15, s: 0.9, a: 15, b: 75, dy: 0, turn: 140 },
+  ] satisfies Item[]
+).map((i): Item => ({ ...i, dy: 250 - i.y }));
+
+const szerokie: Item[] = [
   { t: "klucz", x: 140, y: 40, rot: 25, s: 0.8, a: 10, b: 60, dy: 190, turn: -200 },
   { t: "nakretka", x: 255, y: -30, s: 0.7, a: 25, b: 65, dy: 230, turn: -240 },
   { t: "srubokret", x: 340, y: 150, rot: -20, s: 0.9, a: 20, b: 70, dy: 90, turn: 160 },
@@ -35,14 +49,12 @@ const items: Item[] = [
 ];
 
 interface Props {
-  /** How many times farther below each tool starts: the tall phone lift
-   *  (LiftScene `pion`) raises the car longer, so the tools start at its
-   *  floor, under the arms. */
-  dyx?: number;
+  pion?: boolean;
 }
-const { dyx = 1 } = Astro.props;
+const { pion = false } = Astro.props;
+const items = pion ? pionowe : szerokie;
 
-const styl = (i: Item) => `--a:${i.a}%;--b:${i.b}%;--dy:${i.dy * dyx}px;--rot:${i.turn}deg`;
+const styl = (i: Item) => `--a:${i.a}%;--b:${i.b}%;--dy:${i.dy}px;--rot:${i.turn}deg`;
 ---
 
 <g class="narzedzia">
