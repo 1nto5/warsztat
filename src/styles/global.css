@@ -316,7 +316,8 @@ body {
 .frame { position: relative; width: 100%; max-width: 20rem; aspect-ratio: 320 / 340; margin-inline: auto; }
 .frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* The old 232×232 square at 44,56 on the 320×340 grid. */
-.frame-foto { position: absolute; left: 13.75%; top: 16.47%; width: 72.5%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.frame-okno { position: absolute; left: 13.75%; top: 16.47%; width: 72.5%; aspect-ratio: 1; }
+.frame-foto { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Blinks four times (under five seconds, so it needs no pause button),
@@ -333,7 +334,7 @@ body {
        scroll-padding-top, and the lift would start mid-way. */
     .intro { height: 200svh; view-timeline: --intro block; view-timeline-inset: 0; }
     .stage { position: sticky; top: 0; }
-    .lift-arms, .scroll-cue, .site-header.is-home, .who {
+    .lift-arms, .scroll-cue, .site-header.is-home {
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: --intro;
@@ -369,10 +370,12 @@ body {
       animation-range: contain var(--a) contain var(--b);
     }
 
-    .who { animation-name: who-in; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    /* They come in from the window's edges; <main> clips the overflow. */
-    .who:first-child { --from: max(-40vw, -32rem); --rot: -8deg; }
-    .who:last-child { --from: min(40vw, 32rem); --rot: 8deg; }
+    /* Portraits: the frame stays, the photo rises into it from below the
+       swoosh, then the tata / syn label is slapped on. */
+    .who { view-timeline: --who block; }
+    .frame-foto, .kicker.plakietka { animation-fill-mode: both; animation-timeline: --who; }
+    .frame-foto { animation-name: wynurzenie; animation-timing-function: cubic-bezier(.2, .7, .2, 1); animation-range: entry 70% cover 50%; }
+    .kicker.plakietka { animation-name: naklejka; animation-timing-function: ease-out; animation-range: cover 48% cover 58%; }
 
     /* The workshop parts come in once, as they scroll into view. */
     .kicker, .plytka, .pas::before, .nakretki li::before, .zlecenie, .ikona [class^="ik-"] {
@@ -443,7 +446,9 @@ body {
   from { translate: 0 calc(-100% - 2px); }
   to { translate: 0 0; }
 }
-@keyframes who-in {
-  from { translate: var(--from) 0; rotate: var(--rot); opacity: 0; }
-  to { translate: 0 0; rotate: 0deg; opacity: 1; }
+@keyframes wynurzenie { from { translate: 0 100%; } }
+@keyframes naklejka {
+  from { scale: 1.8; opacity: 0; }
+  70% { scale: .92; opacity: 1; }
+  to { scale: 1; opacity: 1; }
 }
