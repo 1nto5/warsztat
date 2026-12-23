@@ -1,3 +1,6 @@
 /*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), camera=(), microphone=()
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
