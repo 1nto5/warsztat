@@ -10,5 +10,7 @@ export default defineConfig({
   // The page is short; the whole stylesheet in the HTML saves a request
   // before the first paint.
   build: { inlineStylesheets: "always" },
-  vite: { plugins: [tailwindcss()] },
+  // No data URIs: Vite would inline small fonts (an unused greek-ext one)
+  // into the inline CSS, which every visit then downloads.
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });

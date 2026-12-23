@@ -16,9 +16,11 @@ const links = [
     <a href="/" aria-label={`${firma.name}, strona główna`} class="block">
       <Logo class="block h-10 w-auto sm:h-13" />
     </a>
-    <nav aria-label="Główne" class="flex flex-wrap items-center gap-x-7 gap-y-2 font-medium">
-      {links.map((l) => <a href={l.href} class="hidden no-underline md:inline">{l.label}</a>)}
-      <a href={mainPhone.href} class="btn btn-red px-5 py-3">{mainPhone.phone}</a>
+    <nav aria-label="Główne">
+      <ul role="list" class="m-0 flex list-none flex-wrap items-center gap-x-7 gap-y-2 p-0 font-medium">
+        {links.map((l) => <li class="hidden md:block"><a href={l.href} class="no-underline">{l.label}</a></li>)}
+        <li><a href={mainPhone.href} class="btn btn-red px-5 py-3"><span class="sr-only">{mainPhone.name} </span>{mainPhone.phone}</a></li>
+      </ul>
     </nav>
   </div>
 </header>

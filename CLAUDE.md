@@ -2,7 +2,7 @@
 
 Website for Auto Serwis Antosiak, a family car repair shop in Szymany near
 Szczytno (Poland). One page for now: a scroll-driven intro with the logo car
-on a two-post lift, the two mechanics, services, pickup, contact.
+on a two-post lift, the two mechanics, services, contact with a map.
 
 ## Plan and decisions
 

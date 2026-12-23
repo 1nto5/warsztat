@@ -20,7 +20,7 @@ const photos = { Jarek: jarek, Piotr: piotr };
 >
   <Symbole />
   <div class="intro">
-    <section class="stage" aria-labelledby="tytul">
+    <section class="stage">
       <h1 id="tytul" class="sr-only">{firma.name}, warsztat samochodowy w Szymanach koło Szczytna</h1>
       <p class="kicker miejsce">Szymany koło Szczytna</p>
       <a href={mainPhone.href} class="btn btn-red">Zadzwoń {mainPhone.phone}</a>
@@ -31,28 +31,28 @@ const photos = { Jarek: jarek, Piotr: piotr };
     </section>
   </div>
 
-  <section id="zespol" class="wrap pt-6 pb-16" aria-labelledby="zespol-tytul">
+  <section id="zespol" class="wrap pt-6 pb-16">
     <h2 id="zespol-tytul" class="sr-only">Jarek i Piotr</h2>
     <div class="grid gap-10 [grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))]">
       {firma.people.map((p) => (
-        <div class="who text-center">
+        <article class="who text-center">
           <div class="relative mx-auto w-fit">
             <Portrait src={photos[p.name]} name={p.name} id={p.name.toLowerCase()} />
             <p class:list={["kicker plakietka", p.plakietka === "syn" && "plakietka-prawa"]}>{p.plakietka}</p>
           </div>
           <h3 class="mt-3 font-slab text-[1.75rem] font-normal">{p.name}</h3>
-          <a href={p.href} class="btn btn-line mt-3">{p.phone}</a>
-        </div>
+          <footer><a href={p.href} class="btn btn-line mt-3"><span class="sr-only">{p.name} </span>{p.phone}</a></footer>
+        </article>
       ))}
     </div>
   </section>
 
   <div class="wrap" aria-hidden="true"><div class="pas"></div></div>
 
-  <section id="uslugi" class="wrap py-16" aria-labelledby="uslugi-tytul">
+  <section id="uslugi" class="wrap py-16">
     <h2 id="uslugi-tytul" class="sr-only">Co naprawiamy</h2>
     <p class="kicker rotate-[1.2deg]">Auta osobowe różnych marek</p>
-    <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:gap-5 md:grid-cols-4">
+    <ul role="list" class="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:gap-5 md:grid-cols-4">
       {uslugi.map((u) => (
         <li class="plytka flex flex-col items-center gap-3 px-4 pt-8 pb-7 text-center sm:gap-4 sm:px-6 sm:pt-9 sm:pb-8">
           <Ikona nazwa={u.ikona} class="size-14 sm:size-18" />
@@ -64,11 +64,11 @@ const photos = { Jarek: jarek, Piotr: piotr };
 
   <div class="wrap" aria-hidden="true"><div class="pas"></div></div>
 
-  <section id="kontakt" class="wrap py-16" aria-labelledby="kontakt-tytul">
+  <section id="kontakt" class="wrap py-16">
     <div class="zlecenie grid gap-10 md:grid-cols-2 md:items-center">
       <div>
         <h2 id="kontakt-tytul" class="h2">Zadzwoń i umów termin</h2>
-        <ul class="nakretki mt-5 text-muted">
+        <ul role="list" class="nakretki mt-5 text-muted">
           <li>{firma.address.street}, {firma.address.postalCode} {firma.address.city}</li>
           <li>{firma.hours.days} {firma.hours.label}</li>
           <li>w niedzielę tylko nagłe awarie</li>

@@ -49,7 +49,7 @@
 
 html {
   /* Anchor jumps land below the fixed header. */
-  scroll-padding-top: 6rem;
+  scroll-padding-block-start: 6rem;
   /* The intro's timeline is read by the header, which is outside it. */
   timeline-scope: --intro;
 }
@@ -200,6 +200,10 @@ p { text-wrap: pretty; }
   .nakretka-link svg { width: 1.35rem; height: 1.35rem; }
   /* The hex clips the focus outline, so focus turns the nut red as well. */
   .nakretka-link:hover, .nakretka-link:focus-visible { background: var(--color-red); color: var(--color-black); }
+  @media (forced-colors: active) {
+    .nakretka-link { clip-path: none; }
+    .nakretka-link:focus-visible { outline: 3px solid CanvasText; }
+  }
   /* The map's picture in the page's tones; the pin's tip is the workshop. */
   .mapa {
     position: relative;
@@ -289,10 +293,10 @@ p { text-wrap: pretty; }
     /* On the home page the header waits until the lift has scrolled away,
        then slides down. Tabbing into it shows it at once. */
     .site-header.is-home {
-      position: fixed; inset: 0 0 auto; z-index: 10;
+      position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 10;
       animation-name: header-in; animation-range: exit 60% exit 100%;
     }
-    .site-header.is-home:focus-within { translate: 0 0 !important; visibility: visible !important; }
+    .site-header.is-home:focus-within { translate: 0 0 !important; }
 
     /* Tools under the car (Narzedzia.astro): each floats up in its slice of the intro. */
     .narzedzia { display: inline; }
@@ -382,10 +386,11 @@ p { text-wrap: pretty; }
 @keyframes blink { 50% { opacity: .25; } }
 @keyframes lift { to { translate: 0 -330px; } }
 @keyframes fade { to { opacity: 0; visibility: hidden; } }
+/* Off screen, not hidden: Tab still reaches the links and :focus-within
+   brings the header in. The extra 2px hides its bottom line. */
 @keyframes header-in {
-  from { translate: 0 -100%; visibility: hidden; }
-  1% { visibility: visible; }
-  to { translate: 0 0; visibility: visible; }
+  from { translate: 0 calc(-100% - 2px); }
+  to { translate: 0 0; }
 }
 @keyframes who-in {
   from { translate: var(--from) 0; rotate: var(--rot); opacity: 0; }
