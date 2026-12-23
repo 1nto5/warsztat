@@ -11,6 +11,7 @@ import { firma } from "../data/firma";
 ---
 
 <div>
+  <div class="mapa-ramka">
   <a href={firma.maps} class="mapa" aria-label="Warsztat na mapie Google">
     <Picture src={mapa} alt="" formats={["avif", "webp"]} widths={[480, 960]} sizes="(min-width: 48rem) 34rem, 100vw" loading="lazy" />
     <svg class="mapa-pinezka" viewBox="0 0 40 52" aria-hidden="true">
@@ -18,11 +19,12 @@ import { firma } from "../data/firma";
       <circle style="fill:var(--color-black)" cx="20" cy="19" r="6.5"></circle>
     </svg>
   </a>
-  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-    <a href={firma.nawigacja} class="btn btn-line ms-auto gap-2">
+  <a href="https://www.openstreetmap.org/copyright" class="mapa-zrodlo">© OpenStreetMap</a>
+  </div>
+  <div class="mt-4 flex justify-center md:justify-start">
+    <a href={firma.nawigacja} class="btn btn-line gap-2">
       <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true" focusable="false"><path d="M21 3 3 10.5l7.2 2.3L12.5 20z" fill="currentColor"></path></svg>
       Nawiguj
     </a>
-    <a href="https://www.openstreetmap.org/copyright" class="order-first text-xs text-muted">© autorzy OpenStreetMap</a>
   </div>
 </div>
