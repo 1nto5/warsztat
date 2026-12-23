@@ -1,0 +1,25 @@
+---
+import Logo from "./Logo.astro";
+import { firma, mainPhone } from "../data/firma";
+
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const links = [
+  { href: "#zespol", label: "Warsztat" },
+  { href: "#uslugi", label: "Usługi" },
+  { href: "#odbior", label: "Odbiór auta" },
+  { href: "#kontakt", label: "Kontakt" },
+];
+---
+
+<header class:list={["site-header bg-page shadow-[0_1px_0_var(--soft)]", { "is-home": home }]}>
+  <div class="wrap flex flex-wrap items-center justify-between gap-4 py-4">
+    <a href="/" aria-label={`${firma.name}, strona główna`} class="block">
+      <Logo class="block h-10 w-auto sm:h-13" />
+    </a>
+    <nav aria-label="Główne" class="flex flex-wrap items-center gap-x-7 gap-y-2 font-medium">
+      {links.map((l) => <a href={l.href} class="hidden no-underline md:inline">{l.label}</a>)}
+      <a href={mainPhone.href} class="btn btn-red px-5 py-3">{mainPhone.phone}</a>
+    </nav>
+  </div>
+</header>

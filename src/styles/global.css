@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@import "@fontsource/alfa-slab-one";
+@import "@fontsource-variable/roboto-slab";
+@import "@fontsource-variable/inter";
+
+/* ---------------------------------------------------------------------------
+   Tokens. The beige and the red come from the logo. Light and dark follow the
+   system: every colour is a light-dark() pair, so a block that sets its own
+   `color-scheme` (the footer) gets the other half.
+
+   The plain names (--bg, --ink…) are what the inline SVGs read; Tailwind's
+   colours point at them.
+
+   Contrast on the light page: fg 17:1, muted 8:1, accent 5:1; black on the
+   logo red 5.3:1.
+   ------------------------------------------------------------------------ */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f2e6da, #16171a);
+  --surface: light-dark(#fbf6f0, #1d1f23);
+  --card: light-dark(#fff, #24262b);
+  --fg: light-dark(#111, #f2e6da);
+  --muted: light-dark(#4a443e, #b9b2a9);
+  --line: light-dark(#111, #c9c2b8);
+  --soft: light-dark(#d9cdbf, #34363c);
+  --accent: light-dark(#c40d0d, #ff6b6b);
+  --ink: light-dark(#111, #d9d4cd);
+  --logo-detail: light-dark(#111, #d9d4cd);
+  --logo-text: light-dark(#111, #fff);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-red: #ff1616;
+  --color-red-dark: #e00d0d;
+  --color-black: #111;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-slab: "Alfa Slab One", Georgia, serif;
+  --font-rs: "Roboto Slab Variable", Georgia, serif;
+}
+
+html {
+  /* Anchor jumps land below the fixed header. */
+  scroll-padding-top: 6rem;
+  /* The intro's timeline is read by the header, which is outside it. */
+  timeline-scope: --intro;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+a:hover { color: var(--accent); }
+
+@layer components {
+  .wrap { max-width: 75rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+  .h2 { font-family: var(--font-slab); font-weight: 400; font-size: clamp(1.875rem, 1.25rem + 1.5vw, 2.5rem); line-height: 1.15; }
+  .kicker { margin: 0 0 .75rem; font-family: var(--font-rs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .875rem; color: var(--accent); }
+  .btn { display: inline-block; text-decoration: none; padding: .9rem 1.6rem; border-radius: 999px; font-weight: 600; transition: background-color .2s, color .2s; }
+  .btn-red { background: var(--color-red); color: var(--color-black); }
+  .btn-red:hover { background: var(--color-red-dark); color: var(--color-black); }
+  .btn-line { border: 2px solid var(--line); padding: calc(.9rem - 2px) calc(1.6rem - 2px); }
+}
+
+/* ---------------------------------------------------------------------------
+   Intro: the call button, the lift, the scroll cue. Without motion (or
+   without scroll-driven animations) it is one still screen with the car on
+   the lowered lift, and the header sits above it as usual.
+   ------------------------------------------------------------------------ */
+/* The button sits right above the lift; the cue at the bottom edge. */
+.stage {
+  position: relative;
+  box-sizing: border-box;
+  height: 100svh;
+  min-height: 32rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem 4.5rem;
+}
+.lift { width: min(60rem, 94vw); height: auto; max-height: calc(100svh - 10rem); overflow: visible; }
+.scroll-cue { position: absolute; bottom: .75rem; left: 50%; translate: -50% 0; display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--muted); border-radius: 999px; }
+.scroll-cue svg { width: 1.75rem; height: 1.75rem; }
+
+.frame { display: block; width: 100%; max-width: 20rem; height: auto; margin-inline: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Blinks four times (under five seconds, so it needs no pause button),
+     then stays. */
+  .scroll-cue svg { animation: blink 1.1s ease-in-out 4; }
+
+  /* Scroll-driven animations are written property by property: from the
+     short `animation` form the build (Lightning CSS) makes one line with the
+     timeline in it, which browsers throw away. */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    /* Inset 0: by default the timeline would shrink the view by the html's
+       scroll-padding-top, and the lift would start mid-way. */
+    .intro { height: 200svh; view-timeline: --intro block; view-timeline-inset: 0; }
+    .stage { position: sticky; top: 0; }
+    .lift-arms, .scroll-cue, .site-header.is-home, .who {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --intro;
+    }
+    .lift-arms { animation-name: lift; animation-range: contain 0% contain 85%; }
+    .scroll-cue { animation-name: fade; animation-range: contain 0% contain 10%; }
+
+    /* On the home page the header waits until the lift has scrolled away,
+       then slides down. Tabbing into it shows it at once. */
+    .site-header.is-home {
+      position: fixed; inset: 0 0 auto; z-index: 10;
+      animation-name: header-in; animation-range: exit 60% exit 100%;
+    }
+    .site-header.is-home:focus-within { translate: 0 0 !important; visibility: visible !important; }
+
+    .who { animation-name: who-in; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .who:first-child { --from: -30vw; --rot: -8deg; }
+    .who:last-child { --from: 30vw; --rot: 8deg; }
+  }
+}
+
+@keyframes blink { 50% { opacity: .25; } }
+@keyframes lift { to { translate: 0 -330px; } }
+@keyframes fade { to { opacity: 0; visibility: hidden; } }
+@keyframes header-in {
+  from { translate: 0 -100%; visibility: hidden; }
+  1% { visibility: visible; }
+  to { translate: 0 0; visibility: visible; }
+}
+@keyframes who-in {
+  from { translate: var(--from) 0; rotate: var(--rot); opacity: 0; }
+  to { translate: 0 0; rotate: 0deg; opacity: 1; }
+}

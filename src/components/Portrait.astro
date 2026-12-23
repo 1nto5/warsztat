@@ -1,0 +1,27 @@
+---
+/**
+ * A cut-out portrait in a frame made of the logo's shapes: the red arch like
+ * the wheel arch, the swoosh under the lettering and the black lamp detail.
+ * The head may rise above the arch (the clip path's top rectangle).
+ */
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface Props { src: ImageMetadata; name: string; id: string }
+const { src, name, id } = Astro.props;
+const img = await getImage({ src, width: 464, height: 464, format: "webp" });
+---
+
+<svg class="frame" viewBox="0 0 320 340" role="img" aria-label={name}>
+  <defs>
+    <clipPath id={`portret-${id}`}>
+      <circle cx="160" cy="176" r="112"></circle>
+      <rect x="40" y="0" width="240" height="176"></rect>
+    </clipPath>
+  </defs>
+  <circle cx="160" cy="176" r="112" style="fill:var(--surface)"></circle>
+  <path style="fill:#ff1616" d="M22 190 C 30 40 290 40 298 190 C 270 70 50 70 22 190 Z"></path>
+  <image href={img.src} x="44" y="56" width="232" height="232" clip-path={`url(#portret-${id})`} preserveAspectRatio="xMidYMid slice"></image>
+  <path style="fill:#ff1616" d="M40 300 C 100 322 190 320 290 290 C 200 312 110 316 40 294 Z"></path>
+  <path style="fill:var(--ink)" d="M30 268 C 44 280 60 288 78 292 C 62 292 44 286 30 276 Z"></path>
+</svg>

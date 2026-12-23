@@ -1,0 +1,14 @@
+---
+import Logo from "./Logo.astro";
+import { firma } from "../data/firma";
+---
+
+<footer class="bg-page py-8 text-fg [color-scheme:dark]">
+  <div class="wrap flex flex-wrap items-center justify-between gap-6">
+    <Logo class="block h-12 w-auto" />
+    <div class="flex flex-wrap gap-x-6 gap-y-2 text-[.9375rem]">
+      <a href={firma.review}>Zostaw opinię w Google</a>
+      <a href={firma.facebook}>Facebook</a>
+    </div>
+  </div>
+</footer>
