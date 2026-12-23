@@ -278,10 +278,13 @@ body {
   .zlecenie-stopka {
     display: flex;
     flex-wrap: wrap;
+    /* On a phone the buttons sit on the right, under the thumb. */
+    justify-content: flex-end;
     gap: .75rem 1rem;
     margin-top: 1.75rem;
     padding-top: 1.75rem;
     border-top: 2px dashed var(--soft);
+    @media (width >= 48rem) { justify-content: flex-start; }
   }
 }
 
