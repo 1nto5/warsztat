@@ -302,10 +302,10 @@ body {
   .motyw { border: 0; cursor: pointer; }
   .motyw[hidden] { display: none; }
   /* Smaller on a phone, so the header's logo keeps its room. */
-  @media (width < 40rem) { .motyw { width: 2.5rem; height: 2.3rem; } }
+  @media (width < 40rem) { .motyw { width: 2.75rem; height: 2.6rem; } }
   /* Print on paper colours whatever the switch says. */
   @media print {
-    :root { color-scheme: light !important; }
+    :root, footer { color-scheme: light !important; }
     .mapa img { filter: grayscale(.75) sepia(.3) contrast(.95) !important; }
   }
   .motyw[aria-pressed="true"] .motyw-ksiezyc, .motyw[aria-pressed="false"] .motyw-slonce { display: none; }

@@ -45,14 +45,24 @@ const links = [
     pokaz();
     b.hidden = false;
     q.addEventListener("change", pokaz);
-    b.addEventListener("click", () => {
+    const kolor = (m) => (m === "dark" ? "#16171a" : "#f2e6da");
+    b.addEventListener("click", (e) => {
       const m = ciemny() ? "light" : "dark";
-      r.dataset.motyw = m;
-      // Back to the system's scheme: nothing to keep, so a later change of
-      // the system setting is followed again.
-      try { m === (q.matches ? "dark" : "light") ? localStorage.removeItem("motyw") : localStorage.setItem("motyw", m); } catch {}
-      for (const t of document.querySelectorAll('meta[name="theme-color"]')) t.content = m === "dark" ? "#16171a" : "#f2e6da";
+      const metas = document.querySelectorAll('meta[name="theme-color"]');
+      if (m === (q.matches ? "dark" : "light")) {
+        // Back to the system's scheme: nothing to keep, and a later change
+        // of the system setting is followed again.
+        delete r.dataset.motyw;
+        try { localStorage.removeItem("motyw"); } catch {}
+        for (const t of metas) t.content = kolor(t.media.includes("dark") ? "dark" : "light");
+      } else {
+        r.dataset.motyw = m;
+        try { localStorage.setItem("motyw", m); } catch {}
+        for (const t of metas) t.content = kolor(m);
+      }
       pokaz();
+      // A click (not a key) drops focus, so the home header does not stay out.
+      if (e.detail > 0) b.blur();
     });
   })();
 </script>
