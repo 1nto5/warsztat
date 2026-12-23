@@ -302,7 +302,7 @@ body {
   .motyw { border: 0; cursor: pointer; }
   .motyw[hidden] { display: none; }
   /* Smaller on a phone, so the header's logo keeps its room. */
-  @media (width < 40rem) { .motyw { width: 2.75rem; height: 2.6rem; } }
+  @media (width < 40rem) { .motyw { width: 2.75rem; height: 2.75rem; } }
   /* Print on paper colours whatever the switch says. */
   @media print {
     :root, footer { color-scheme: light !important; }
@@ -412,7 +412,8 @@ body {
       animation-name: header-in; animation-range: exit 60% exit 100%;
     }
     /* Keyboard focus only: a clicked button (the scheme switch) keeps focus
-       and would hold the header over the lift. */
+       and would hold the header over the lift; a click gives no
+       :focus-visible. */
     .site-header.is-home:has(:focus-visible) { translate: 0 0 !important; }
 
     /* Tools under the car (Narzedzia.astro): each floats up in its slice of the intro. */
