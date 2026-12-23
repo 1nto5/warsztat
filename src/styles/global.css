@@ -368,9 +368,12 @@ body {
        capped by .lift's max-height). */
     .intro {
       --lift-h: min(min(60rem, 94vw) * .8824, 100svh - 10rem);
-      @media (width < 40rem) { --lift-h: calc(100svh - 13rem); }
       margin-block-end: calc(-1 * max(0px, (100svh - 11rem - var(--lift-h)) / 2 + 1.5rem));
     }
+    /* The tall phone lift fills the stage, with no spare height: only the
+       stage's bottom padding is left to cover. A rule of its own, after the
+       one above (nested, the build put it first and it lost). */
+    @media (width < 40rem) { .intro { margin-block-end: -1.5rem; } }
     .stage { position: sticky; top: 0; }
     .lift-arms, .scroll-cue, .site-header.is-home {
       animation-timing-function: linear;

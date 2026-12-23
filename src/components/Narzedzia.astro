@@ -34,7 +34,15 @@ const items: Item[] = [
   { t: "kolo", x: 700, y: 40, s: 1, a: 30, b: 85, dy: 200, turn: -300 },
 ];
 
-const styl = (i: Item) => `--a:${i.a}%;--b:${i.b}%;--dy:${i.dy}px;--rot:${i.turn}deg`;
+interface Props {
+  /** How many times farther below each tool starts: the tall phone lift
+   *  (LiftScene `pion`) raises the car longer, so the tools start at its
+   *  floor, under the arms. */
+  dyx?: number;
+}
+const { dyx = 1 } = Astro.props;
+
+const styl = (i: Item) => `--a:${i.a}%;--b:${i.b}%;--dy:${i.dy * dyx}px;--rot:${i.turn}deg`;
 ---
 
 <g class="narzedzia">
