@@ -99,12 +99,16 @@ a:hover { color: var(--accent); }
 .scroll-cue { position: absolute; bottom: .75rem; left: 50%; translate: -50% 0; display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--muted); border-radius: 999px; }
 .scroll-cue svg { width: 1.75rem; height: 1.75rem; }
 
+.narzedzia { display: none; }
+
 .frame { display: block; width: 100%; max-width: 20rem; height: auto; margin-inline: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Blinks four times (under five seconds, so it needs no pause button),
      then stays. */
   .scroll-cue svg { animation: blink 1.1s ease-in-out 4; }
+  /* The car drives onto the lift once, when the page opens. */
+  .lift-car { animation: drive-in 1.6s cubic-bezier(.2, .7, .2, 1) both; }
 
   /* Scroll-driven animations are written property by property: from the
      short `animation` form the build (Lightning CSS) makes one line with the
@@ -130,12 +134,44 @@ a:hover { color: var(--accent); }
     }
     .site-header.is-home:focus-within { translate: 0 0 !important; visibility: visible !important; }
 
+    /* Tools under the car (Narzedzia.astro): each in its slice of the intro. */
+    .narzedzia { display: inline; }
+    .nz {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-timeline: --intro;
+      animation-range: contain var(--a) contain var(--b);
+    }
+
     .who { animation-name: who-in; animation-timeline: view(); animation-range: entry 0% cover 45%; }
     .who:first-child { --from: -30vw; --rot: -8deg; }
     .who:last-child { --from: 30vw; --rot: 8deg; }
   }
 }
 
+@keyframes drive-in { from { translate: -1500px 0; } }
+@keyframes nz-pojawienie { from { opacity: 0; } }
+@keyframes nz-pop {
+  from { opacity: 0; scale: .5; rotate: -14deg; }
+  70% { opacity: 1; scale: 1.06; rotate: 3deg; }
+  to { opacity: 1; scale: 1; rotate: 0deg; }
+}
+@keyframes nz-toczenie { from { translate: var(--dx) 0; rotate: var(--rot); } }
+@keyframes nz-wjazd { from { translate: var(--dx) 0; } }
+@keyframes nz-upadek {
+  from { translate: 0 var(--dy); opacity: 0; }
+  15% { opacity: 1; }
+  70% { translate: 0 0; }
+  84% { translate: 0 -18px; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes nz-wznoszenie {
+  from { translate: 0 var(--dy); rotate: var(--rot); opacity: 0; }
+  30% { opacity: 1; }
+  to { translate: 0 0; rotate: 0deg; opacity: 1; }
+}
 @keyframes blink { 50% { opacity: .25; } }
 @keyframes lift { to { translate: 0 -330px; } }
 @keyframes fade { to { opacity: 0; visibility: hidden; } }

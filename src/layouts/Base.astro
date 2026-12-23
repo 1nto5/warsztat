@@ -13,8 +13,10 @@ interface Props {
   description: string;
   /** The home page: the header waits for the intro to scroll away. */
   home?: boolean;
+  /** Not for search engines (previews). */
+  noindex?: boolean;
 }
-const { title, description, home = false } = Astro.props;
+const { title, description, home = false, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const jsonLd = {
@@ -51,7 +53,7 @@ const jsonLd = {
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2e6da" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16171a" />

@@ -1,0 +1,26 @@
+---
+/**
+ * Previews of the tool variants under the lift, for choosing one. Not for
+ * search engines; to be removed once a variant is chosen.
+ */
+import Start from "../../components/Start.astro";
+import type { Wariant } from "../../components/Narzedzia.astro";
+
+const nazwy: Record<Wariant, string> = {
+  tablica: "1. Tablica z narzędziami",
+  podloga: "2. Warsztat na podłodze",
+  powietrze: "3. Narzędzia w górę",
+};
+export function getStaticPaths() {
+  return (["tablica", "podloga", "powietrze"] as const).map((wariant) => ({ params: { wariant } }));
+}
+const wariant = Astro.params.wariant as Wariant;
+---
+
+<Start narzedzia={wariant} noindex>
+  <nav aria-label="Warianty" class="fixed bottom-4 left-4 z-30 flex flex-wrap gap-2 rounded-2xl bg-card p-2 text-sm font-semibold shadow-lg">
+    {Object.entries(nazwy).map(([k, n]) => (
+      <a href={`/podglad/${k}/`} aria-current={k === wariant ? "page" : undefined} class:list={["rounded-xl px-3 py-2 no-underline", k === wariant ? "bg-red text-black" : ""]}>{n}</a>
+    ))}
+  </nav>
+</Start>
