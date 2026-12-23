@@ -270,9 +270,10 @@ body {
   .mapa-ramka { position: relative; rotate: -.8deg; }
   .mapa-zrodlo {
     position: absolute;
-    right: .6rem;
-    bottom: .45rem;
-    padding: 0 .3rem;
+    right: .3rem;
+    bottom: .15rem;
+    padding: .3rem;
+    background-clip: content-box;
     border-radius: .2rem;
     background: color-mix(in srgb, var(--color-page) 80%, transparent);
     color: var(--color-muted);
