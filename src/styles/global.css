@@ -3,7 +3,7 @@
 
 /* ---------------------------------------------------------------------------
    Tokens. The beige and the red come from the logo. Light and dark follow the
-   system: every colour is a light-dark() pair, so a block that sets its own
+   system, or the header's switch (data-motyw): every colour is a light-dark() pair, so a block that sets its own
    `color-scheme` (the footer) gets the other half.
 
    The plain names (--bg, --ink…) are what the inline SVGs read; Tailwind's
@@ -252,7 +252,10 @@ body {
   }
   .nakretka-link svg { width: 1.35rem; height: 1.35rem; }
   /* The hex clips the focus outline, so focus turns the nut red as well. */
-  .nakretka-link:hover, .nakretka-link:focus-visible { background: var(--color-red); color: var(--color-black); }
+  .nakretka-link:focus-visible { background: var(--color-red); color: var(--color-black); }
+  /* Hover only with a pointer that hovers: on touch it sticks after a tap,
+     and on the switch it would look like a state. */
+  @media (hover: hover) { .nakretka-link:hover { background: var(--color-red); color: var(--color-black); } }
   @media (forced-colors: active) {
     .pas { height: 0; border-block-start: .5rem solid CanvasText; }
     .pas::before { display: none; }
@@ -298,6 +301,13 @@ body {
      a press brings. */
   .motyw { border: 0; cursor: pointer; }
   .motyw[hidden] { display: none; }
+  /* Smaller on a phone, so the header's logo keeps its room. */
+  @media (width < 40rem) { .motyw { width: 2.5rem; height: 2.3rem; } }
+  /* Print on paper colours whatever the switch says. */
+  @media print {
+    :root { color-scheme: light !important; }
+    .mapa img { filter: grayscale(.75) sepia(.3) contrast(.95) !important; }
+  }
   .motyw[aria-pressed="true"] .motyw-ksiezyc, .motyw[aria-pressed="false"] .motyw-slonce { display: none; }
   @supports not (color: light-dark(white, black)) { .motyw { display: none; } }
   .mapa-pinezka { position: absolute; left: 50%; top: 50%; width: 2.5rem; translate: -50% -100%; filter: drop-shadow(0 3px 2px rgb(0 0 0 / .35)); }
@@ -401,7 +411,9 @@ body {
       position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 10;
       animation-name: header-in; animation-range: exit 60% exit 100%;
     }
-    .site-header.is-home:focus-within { translate: 0 0 !important; }
+    /* Keyboard focus only: a clicked button (the scheme switch) keeps focus
+       and would hold the header over the lift. */
+    .site-header.is-home:has(:focus-visible) { translate: 0 0 !important; }
 
     /* Tools under the car (Narzedzia.astro): each floats up in its slice of the intro. */
     .narzedzia { display: inline; }
@@ -494,7 +506,7 @@ body {
 @keyframes blink { 50% { opacity: .25; } }
 @keyframes lift { to { translate: 0 var(--wznios, -330px); } }
 @keyframes fade { to { opacity: 0; visibility: hidden; } }
-/* Off screen, not hidden: Tab still reaches the links and :focus-within
+/* Off screen, not hidden: Tab still reaches the links and keyboard focus
    brings the header in. The extra 2px hides its bottom line. */
 @keyframes header-in {
   from { translate: 0 calc(-100% - 2px); }

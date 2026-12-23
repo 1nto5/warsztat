@@ -16,7 +16,8 @@ work; record decisions there, not here.
   Site content is in Polish.
 - Package manager: bun. Stack: Astro + Tailwind 4, static output.
 - Light and dark: tokens use `light-dark()` in `src/styles/global.css`; the
-  page follows the system setting.
+  page follows the system setting until the header's switch picks one
+  (`data-motyw` on `<html>`, kept in localStorage `motyw`).
 - Motion: every animation sits inside `prefers-reduced-motion:
   no-preference`; scroll-driven ones also inside an `@supports` for
   `animation-timeline`, so without support the page is a plain static page.
