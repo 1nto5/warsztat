@@ -321,10 +321,16 @@ body {
   gap: 1.5rem;
   padding: 1.5rem 1rem 4.5rem;
 }
-/* On a phone the lettering under the lift is a step larger, still inside
-   the drawing's width. */
-@media (width < 40rem) { .lift .napis { transform-box: fill-box; transform-origin: center; scale: 1.3; } }
 .lift { width: min(60rem, 94vw); height: auto; max-height: calc(100svh - 10rem); overflow: visible; }
+/* A phone gets the tall lift (LiftScene `pion`): as high as the screen
+   allows, the call button under it, the place label above. */
+.lift-pion { display: none; --wznios: -820px; }
+@media (width < 40rem) {
+  .stage { padding-top: 3.75rem; }
+  .stage > .btn-red { order: 1; }
+  .lift-szeroki { display: none; }
+  .lift-pion { display: block; width: 100%; height: calc(100svh - 13rem); max-height: none; }
+}
 /* Tata / syn: a label stuck on the portrait's side, over the red arch. */
 .plakietka { position: absolute; top: 58%; left: -.5rem; margin: 0; font-size: .9375rem; rotate: -7deg; }
 .plakietka-prawa { left: auto; right: -.5rem; rotate: 6deg; }
@@ -362,6 +368,7 @@ body {
        capped by .lift's max-height). */
     .intro {
       --lift-h: min(min(60rem, 94vw) * .8824, 100svh - 10rem);
+      @media (width < 40rem) { --lift-h: calc(100svh - 13rem); }
       margin-block-end: calc(-1 * max(0px, (100svh - 11rem - var(--lift-h)) / 2 + 1.5rem));
     }
     .stage { position: sticky; top: 0; }
@@ -470,7 +477,7 @@ body {
   to { translate: 0 0; rotate: 0deg; opacity: 1; }
 }
 @keyframes blink { 50% { opacity: .25; } }
-@keyframes lift { to { translate: 0 -330px; } }
+@keyframes lift { to { translate: 0 var(--wznios, -330px); } }
 @keyframes fade { to { opacity: 0; visibility: hidden; } }
 /* Off screen, not hidden: Tab still reaches the links and :focus-within
    brings the header in. The extra 2px hides its bottom line. */
