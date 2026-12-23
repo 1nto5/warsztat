@@ -33,7 +33,7 @@ const photos = { Jarek: jarek, Piotr: piotr };
     <div class="mb-10 max-w-176">
       <p class="kicker">Szymany koło Szczytna</p>
       <h2 id="zespol-tytul" class="h2">Jarek i Piotr</h2>
-      <p class="inicjal mt-4 mb-0 text-muted">Rodzinny warsztat ojca i syna. Mechanika, elektryka i wulkanizacja aut osobowych różnych marek, {firma.hours.days} {firma.hours.label}.</p>
+      <p class="mt-4 mb-0 text-muted"><span class="inicjal">R</span>odzinny warsztat ojca i syna. Mechanika, elektryka i wulkanizacja aut osobowych różnych marek, {firma.hours.days} {firma.hours.label}.</p>
     </div>
     <div class="grid gap-10 overflow-clip [grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))]">
       {firma.people.map((p) => (
@@ -65,7 +65,7 @@ const photos = { Jarek: jarek, Piotr: piotr };
   </section>
 
   <section id="odbior" class="wrap pb-16" aria-labelledby="odbior-tytul">
-    <div class="plytka -rotate-[.4deg] px-8 py-8 sm:px-10">
+    <div class="plytka px-8 py-8 [--tilt:-.4deg] sm:px-10">
       <h2 id="odbior-tytul" class="h2 mb-3">Odbierzemy auto i odwieziemy cię do domu</h2>
       <p class="m-0 max-w-176 text-muted">Po umówieniu odbierzemy samochód spod domu, do {firma.pickupKm} km od warsztatu. Gdy zostawisz auto u nas, odwieziemy cię do domu.</p>
     </div>

@@ -144,14 +144,15 @@ a:hover { color: var(--accent); }
     border: 1px solid var(--soft);
     border-radius: .7rem .5rem .8rem .45rem;
     box-shadow: 1px 3px 0 var(--soft);
+    rotate: var(--tilt, 0deg);
   }
-  .plytka:nth-child(4n + 1) { rotate: -.7deg; }
-  .plytka:nth-child(4n + 2) { rotate: .5deg; }
-  .plytka:nth-child(4n + 3) { rotate: .9deg; }
-  .plytka:nth-child(4n) { rotate: -.35deg; }
+  .plytka:nth-child(4n + 1) { --tilt: -.7deg; --d: 0%; }
+  .plytka:nth-child(4n + 2) { --tilt: .5deg; --d: 6%; }
+  .plytka:nth-child(4n + 3) { --tilt: .9deg; --d: 12%; }
+  .plytka:nth-child(4n) { --tilt: -.35deg; --d: 18%; }
 
-  /* Red on black: 5.3:1. */
-  .inicjal::first-letter {
+  /* Red on black: 5.3:1. A real letter in a span, so it can move. */
+  .inicjal {
     float: left;
     rotate: -3deg;
     margin: .2rem .7rem 0 0;
@@ -181,11 +182,13 @@ a:hover { color: var(--accent); }
     clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
   }
 
+  /* The tile is one stripe period wide, so the stripes can slide seamlessly. */
   .pas {
     height: .5rem;
     rotate: -.4deg;
     border-radius: .25rem;
-    background: repeating-linear-gradient(-45deg, var(--color-red) 0 .75rem, var(--ink) .75rem 1.5rem);
+    background-image: repeating-linear-gradient(-45deg, var(--color-red) 0 .75rem, var(--ink) .75rem 1.5rem);
+    background-size: calc(1.5rem * 1.41421) 100%;
   }
 
   .zlecenie {
@@ -282,9 +285,65 @@ a:hover { color: var(--accent); }
     .who { animation-name: who-in; animation-timeline: view(); animation-range: entry 0% cover 45%; }
     .who:first-child { --from: -30vw; --rot: -8deg; }
     .who:last-child { --from: 30vw; --rot: 8deg; }
+
+    /* The workshop parts come in once, as they scroll into view. */
+    .kicker, .plytka, .inicjal, .pas, .nakretki li::before, .zlecenie, .ikona [class^="ik-"] {
+      animation-fill-mode: both;
+      animation-timing-function: ease-out;
+      animation-timeline: view();
+    }
+    /* The label prints out from the left. */
+    .kicker { animation-name: druk; animation-timing-function: steps(10, end); animation-range: entry 40% cover 35%; }
+    /* Plates come up and swing before they settle, a column at a time. */
+    .plytka { animation-name: zawieszenie; animation-range: cover var(--d, 0%) cover calc(var(--d, 0%) + 30%); }
+    /* The first letter lands like a stamp. */
+    .inicjal { animation-name: pieczatka; animation-range: cover 10% cover 30%; }
+    /* The warning stripes slide along with the scroll. */
+    .pas { animation-name: pas-jazda; animation-timing-function: linear; animation-range: cover 0% cover 100%; }
+    /* The nuts screw on, one after another. On entry, as the list sits at
+       the foot of the page and never gets far up the screen. */
+    .nakretki li::before { animation-name: dokrecanie; animation-range: entry 0% entry 100%; }
+    .nakretki li:nth-child(2)::before { animation-range: entry 30% entry 130%; }
+    .nakretki li:nth-child(3)::before { animation-range: entry 60% entry 160%; }
+    /* The ticket comes out of the printer from the top. */
+    .zlecenie { animation-name: wydruk; animation-range: entry 20% cover 40%; }
+    /* Each icon does its one thing once its card has landed (Ikona.astro). */
+    .ikona { view-timeline: --ikona block; }
+    .ikona [class^="ik-"] { transform-box: view-box; animation-timeline: --ikona; animation-range: cover 32% cover 52%; }
+    .ik-igla { transform-origin: 24px 32px; animation-name: ik-igla; }
+    .ik-klucz, .ik-kolo, .ik-tarcza { transform-origin: 24px 24px; }
+    .ik-klucz { animation-name: ik-cwierc; }
+    .ik-kolo { animation-name: ik-obrot; }
+    .ik-tarcza { animation-name: ik-pol; }
+    .ik-kolko { transform-origin: 32px 24px; animation-name: ik-obrot; }
+    .ik-galka { animation-name: ik-bieg; }
+    .ik-dym { animation-name: ik-dym; }
+    .ik-plus { animation-name: ik-mrug; }
   }
 }
 
+@keyframes druk { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes zawieszenie {
+  from { translate: 0 3rem; rotate: calc(var(--tilt, 0deg) - 6deg); opacity: 0; }
+  55% { translate: 0 0; rotate: calc(var(--tilt, 0deg) + 2.5deg); opacity: 1; }
+  80% { rotate: calc(var(--tilt, 0deg) - 1deg); }
+  to { translate: 0 0; rotate: var(--tilt, 0deg); opacity: 1; }
+}
+@keyframes pieczatka {
+  from { translate: 0 -1.5rem; scale: 1.5; rotate: -14deg; opacity: 0; }
+  70% { translate: 0 0; scale: .94; rotate: -2deg; opacity: 1; }
+  to { scale: 1; rotate: -3deg; opacity: 1; }
+}
+@keyframes pas-jazda { to { background-position-x: calc(1.5rem * 1.41421 * 8); } }
+@keyframes dokrecanie { from { rotate: -240deg; scale: .3; opacity: 0; } to { rotate: 0deg; scale: 1; opacity: 1; } }
+@keyframes wydruk { from { clip-path: inset(0 0 100% 0); translate: 0 -1.5rem; } to { clip-path: inset(0); translate: 0 0; } }
+@keyframes ik-igla { from { rotate: -110deg; } 70% { rotate: 12deg; } to { rotate: 0deg; } }
+@keyframes ik-cwierc { from { rotate: -90deg; } }
+@keyframes ik-obrot { from { rotate: -360deg; } }
+@keyframes ik-pol { from { rotate: -180deg; } }
+@keyframes ik-bieg { from { translate: -24px 24px; } 35% { translate: -24px 13px; } 65% { translate: 0 13px; } to { translate: 0 0; } }
+@keyframes ik-dym { from { translate: 0 8px; opacity: 0; } 60% { opacity: 1; } to { translate: 0 0; opacity: 1; } }
+@keyframes ik-mrug { from { opacity: .15; } 25% { opacity: 1; } 50% { opacity: .15; } 75%, to { opacity: 1; } }
 @keyframes hover { 50% { translate: 0 -10px; } }
 @keyframes drive-in { from { translate: -1500px 0; } }
 @keyframes nz-wznoszenie {
