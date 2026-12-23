@@ -93,11 +93,12 @@ body {
   line-height: 1.6;
   overflow-wrap: break-word;
 }
-h1, h2, h3 { text-wrap: balance; margin: 0; }
-p { text-wrap: pretty; }
-/* In the base layer, so the buttons (components) keep their own colours on
-   hover; unlayered, this turned the red button's text red on red. */
+/* Element defaults in the base layer, so components and utilities win over
+   them: unlayered, `a:hover` turned the red button's text red on red and
+   the heading margin beat Tailwind's mt-* classes. */
 @layer base {
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  p { text-wrap: pretty; }
   a { color: inherit; }
   a:hover { color: var(--accent); }
 }
@@ -204,13 +205,24 @@ p { text-wrap: pretty; }
     clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
   }
 
-  /* The tile is one stripe period wide, so the stripes can slide seamlessly. */
+  /* The stripes are drawn on a strip 8 periods wider than the bar, so it can
+     slide by translate (no repaint) and still fill it; a period is one red
+     and one black stripe across, 1.5rem × √2. */
   .pas {
+    --okres: calc(1.5rem * 1.41421);
+    position: relative;
+    overflow: clip;
     height: .5rem;
     rotate: -.4deg;
     border-radius: .25rem;
+  }
+  .pas::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(var(--okres) * -8) 0;
     background-image: repeating-linear-gradient(-45deg, var(--color-red) 0 .75rem, var(--ink) .75rem 1.5rem);
-    background-size: calc(1.5rem * 1.41421) 100%;
+    background-size: var(--okres) 100%;
   }
 
   .zlecenie {
@@ -236,7 +248,8 @@ p { text-wrap: pretty; }
   /* The hex clips the focus outline, so focus turns the nut red as well. */
   .nakretka-link:hover, .nakretka-link:focus-visible { background: var(--color-red); color: var(--color-black); }
   @media (forced-colors: active) {
-    .pas { background: none; height: 0; border-block-start: .5rem solid CanvasText; }
+    .pas { height: 0; border-block-start: .5rem solid CanvasText; }
+    .pas::before { display: none; }
     .btn-red { outline: 2px solid ButtonText; outline-offset: -2px; }
     .nakretka-link { clip-path: none; }
     .nakretka-link:focus-visible { outline: 3px solid CanvasText; }
@@ -282,8 +295,8 @@ p { text-wrap: pretty; }
 .stage {
   position: relative;
   box-sizing: border-box;
-  height: 100svh;
-  min-height: 32rem;
+  /* Grows with large text instead of spilling. */
+  min-height: max(100svh, 32rem);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -364,7 +377,7 @@ p { text-wrap: pretty; }
     .who:last-child { --from: min(40vw, 32rem); --rot: 8deg; }
 
     /* The workshop parts come in once, as they scroll into view. */
-    .kicker, .plytka, .pas, .nakretki li::before, .zlecenie, .ikona [class^="ik-"] {
+    .kicker, .plytka, .pas::before, .nakretki li::before, .zlecenie, .ikona [class^="ik-"] {
       animation-fill-mode: both;
       animation-timing-function: ease-out;
       animation-timeline: view();
@@ -374,7 +387,7 @@ p { text-wrap: pretty; }
     /* Plates come up and swing before they settle, a column at a time. */
     .plytka { animation-name: zawieszenie; animation-range: cover var(--d, 0%) cover calc(var(--d, 0%) + 30%); }
     /* The warning stripes slide along with the scroll. */
-    .pas { animation-name: pas-jazda; animation-timing-function: linear; animation-range: cover 0% cover 100%; }
+    .pas::before { animation-name: pas-jazda; animation-timing-function: linear; animation-range: cover 0% cover 100%; }
     /* The nuts screw on, one after another. On entry, as the list sits at
        the foot of the page and never gets far up the screen. */
     .nakretki li::before { animation-name: dokrecanie; animation-range: entry 0% entry 100%; }
@@ -407,7 +420,7 @@ p { text-wrap: pretty; }
   80% { rotate: calc(var(--tilt, 0deg) - 1deg); }
   to { translate: 0 0; rotate: var(--tilt, 0deg); opacity: 1; }
 }
-@keyframes pas-jazda { to { background-position-x: calc(1.5rem * 1.41421 * 8); } }
+@keyframes pas-jazda { to { translate: calc(var(--okres) * 8) 0; } }
 @keyframes dokrecanie { from { rotate: -240deg; scale: .3; opacity: 0; } to { rotate: 0deg; scale: 1; opacity: 1; } }
 @keyframes wydruk { from { clip-path: inset(0 0 100% 0); translate: 0 -1.5rem; } to { clip-path: inset(0); translate: 0 0; } }
 @keyframes ik-igla { from { rotate: -110deg; } 70% { rotate: 12deg; } to { rotate: 0deg; } }
