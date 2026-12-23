@@ -67,15 +67,146 @@ p { text-wrap: pretty; }
 a { color: inherit; }
 a:hover { color: var(--accent); }
 
+/* ---------------------------------------------------------------------------
+   Workshop parts, the page's look (Adrian, 23.12.2026): details only, the
+   text stays plain.
+
+   - .btn: a plate held by two screws, pressed down like a key;
+   - .kicker: a label-maker strip, white letters on black tape;
+   - .plytka: a plate with a screw in each corner;
+   - .inicjal: the paragraph's first letter on a black plate;
+   - .nakretki: a list with nuts for bullets;
+   - .pas: a warning stripe between sections;
+   - .zlecenie: a repair ticket with a perforated top edge.
+
+   Nothing sits quite square (Adrian: "trochę krzywości"): plates, labels and
+   buttons lean a fraction of a degree each way, corners are not all alike
+   and the screws are not all in line, as if put up by hand.
+   ------------------------------------------------------------------------ */
 @layer components {
   .wrap { max-width: 75rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
   .h2 { font-family: var(--font-slab); font-weight: 400; font-size: clamp(1.875rem, 1.25rem + 1.5vw, 2.5rem); line-height: 1.15; }
-  .kicker { margin: 0 0 .75rem; font-family: var(--font-rs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .875rem; color: var(--accent); }
-  .btn { display: inline-block; text-decoration: none; padding: .9rem 1.6rem; border-radius: 999px; font-weight: 600; transition: background-color .2s, color .2s; }
-  .btn-red { background: var(--color-red); color: var(--color-black); }
-  .btn-red:hover { background: var(--color-red-dark); color: var(--color-black); }
-  .btn-line { border: 2px solid var(--line); padding: calc(.9rem - 2px) calc(1.6rem - 2px); }
+
+  .kicker {
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding: .3rem .75rem .25rem;
+    border-radius: 3px;
+    background: #111;
+    color: #f4f1ec;
+    font-family: var(--font-rs);
+    font-weight: 700;
+    font-size: .8125rem;
+    line-height: 1.3;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 rgb(0 0 0 / .8), 0 -1px 0 rgb(255 255 255 / .2);
+    box-shadow: inset 0 0 0 1px light-dark(transparent, #3a3c42), 0 1px 2px rgb(0 0 0 / .25);
+    rotate: -1deg;
+  }
+
+  .btn {
+    --screw: rgb(0 0 0 / .45);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 600;
+    padding: .85rem 1.9rem;
+    border-radius: .55rem .45rem .6rem .4rem;
+    rotate: -.6deg;
+    background-image:
+      radial-gradient(circle at .8rem 46%, var(--screw) 0 2.5px, transparent 3px),
+      radial-gradient(circle at calc(100% - .75rem) 56%, var(--screw) 0 2.5px, transparent 3px);
+    box-shadow: 0 4px 0 var(--edge);
+    transition: background-color .2s, color .2s, translate .1s, box-shadow .1s;
+  }
+  .btn:active { translate: 0 3px; box-shadow: 0 1px 0 var(--edge); }
+  .btn-red { --edge: #9e0a0a; background-color: var(--color-red); color: var(--color-black); }
+  .btn-red:hover { background-color: var(--color-red-dark); color: var(--color-black); }
+  .btn-line {
+    --edge: var(--line);
+    --screw: var(--muted);
+    background-color: var(--card);
+    border: 2px solid var(--line);
+    padding: calc(.85rem - 2px) calc(1.9rem - 2px);
+    rotate: .7deg;
+  }
+
+  .plytka {
+    --screw: color-mix(in oklab, var(--muted) 55%, transparent);
+    background-color: var(--card);
+    background-image:
+      radial-gradient(circle at .8rem .75rem, var(--screw) 0 3px, transparent 3.5px),
+      radial-gradient(circle at calc(100% - .7rem) .9rem, var(--screw) 0 3px, transparent 3.5px),
+      radial-gradient(circle at .9rem calc(100% - .8rem), var(--screw) 0 3px, transparent 3.5px),
+      radial-gradient(circle at calc(100% - .8rem) calc(100% - .7rem), var(--screw) 0 3px, transparent 3.5px);
+    border: 1px solid var(--soft);
+    border-radius: .7rem .5rem .8rem .45rem;
+    box-shadow: 1px 3px 0 var(--soft);
+  }
+  .plytka:nth-child(4n + 1) { rotate: -.7deg; }
+  .plytka:nth-child(4n + 2) { rotate: .5deg; }
+  .plytka:nth-child(4n + 3) { rotate: .9deg; }
+  .plytka:nth-child(4n) { rotate: -.35deg; }
+
+  /* Red on black: 5.3:1. */
+  .inicjal::first-letter {
+    float: left;
+    rotate: -3deg;
+    margin: .2rem .7rem 0 0;
+    padding: .3rem .55rem .2rem;
+    border-radius: .35rem;
+    background-color: #111;
+    background-image:
+      radial-gradient(circle at 4px 4px, #555 0 1.5px, transparent 2px),
+      radial-gradient(circle at calc(100% - 4px) 4px, #555 0 1.5px, transparent 2px),
+      radial-gradient(circle at 4px calc(100% - 4px), #555 0 1.5px, transparent 2px),
+      radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), #555 0 1.5px, transparent 2px);
+    color: var(--color-red);
+    font-family: var(--font-slab);
+    font-size: 2.6em;
+    line-height: 1;
+  }
+
+  .nakretki { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+  .nakretki li { display: flex; gap: .75rem; align-items: baseline; }
+  .nakretki li::before {
+    content: "";
+    flex: none;
+    width: .85em;
+    height: .85em;
+    translate: 0 .1em;
+    background: radial-gradient(circle, transparent 0 27%, var(--ink) 30%);
+    clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
+  }
+
+  .pas {
+    height: .5rem;
+    rotate: -.4deg;
+    border-radius: .25rem;
+    background: repeating-linear-gradient(-45deg, var(--color-red) 0 .75rem, var(--ink) .75rem 1.5rem);
+  }
+
+  .zlecenie {
+    padding: 2.75rem clamp(1.5rem, 4vw, 2.75rem) 2.25rem;
+    border-radius: .6rem;
+    background: var(--card);
+    rotate: .6deg;
+    /* Perforation: a row of half holes along the top edge. */
+    mask: radial-gradient(circle at 50% 0, transparent .45rem, #000 calc(.45rem + .5px)) 0 0 / 1.5rem 100% repeat-x;
+  }
+  .zlecenie-stopka {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1rem;
+    margin-top: 1.75rem;
+    padding-top: 1.75rem;
+    border-top: 2px dashed var(--soft);
+  }
 }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 /* ---------------------------------------------------------------------------
    Intro: the call button, the lift, the scroll cue. Without motion (or

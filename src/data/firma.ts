@@ -1,3 +1,5 @@
+import type { IkonaUslugi } from "../components/Ikona.astro";
+
 /**
  * Company facts, from `~/iCloud/Warsztat Antosiak/strona-www.md` (section
  * "Firma" and "Profil Firmy"). Change them there first.
@@ -20,13 +22,14 @@ export const firma = {
 
 export const mainPhone = firma.people[0];
 
+/** Services, each with its icon (Ikona.astro). */
 export const uslugi = [
-  { t: "Diagnostyka silnika", d: "Odczyt błędów i szukanie przyczyny." },
-  { t: "Naprawy bieżące i główne", d: "Od drobnych napraw po remont silnika." },
-  { t: "Rozrząd i sprzęgło", d: "Wymiana rozrządu i sprzęgła." },
-  { t: "Skrzynia biegów", d: "Naprawa i wymiana." },
-  { t: "Hamulce i zawieszenie", d: "Klocki, tarcze, amortyzatory, wahacze." },
-  { t: "Układ wydechowy", d: "Naprawa i wymiana." },
-  { t: "Elektryka i akumulator", d: "Instalacja, rozruch, ładowanie." },
-  { t: "Wulkanizacja", d: "Wymiana opon i wyważanie kół." },
-] as const;
+  { ikona: "diagnostyka", t: "Diagnostyka silnika", d: "Odczyt błędów i szukanie przyczyny." },
+  { ikona: "klucz", t: "Naprawy bieżące i główne", d: "Od drobnych napraw po remont silnika." },
+  { ikona: "rozrzad", t: "Rozrząd i sprzęgło", d: "Wymiana rozrządu i sprzęgła." },
+  { ikona: "skrzynia", t: "Skrzynia biegów", d: "Naprawa i wymiana." },
+  { ikona: "hamulce", t: "Hamulce i zawieszenie", d: "Klocki, tarcze, amortyzatory, wahacze." },
+  { ikona: "wydech", t: "Układ wydechowy", d: "Naprawa i wymiana." },
+  { ikona: "akumulator", t: "Elektryka i akumulator", d: "Instalacja, rozruch, ładowanie." },
+  { ikona: "kolo", t: "Wulkanizacja", d: "Wymiana opon i wyważanie kół." },
+] as const satisfies readonly { ikona: IkonaUslugi; t: string; d: string }[];

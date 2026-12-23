@@ -2,6 +2,8 @@
 import Base from "../layouts/Base.astro";
 import LiftScene from "./LiftScene.astro";
 import Portrait from "./Portrait.astro";
+import Symbole from "./Symbole.astro";
+import Ikona from "./Ikona.astro";
 import { firma, mainPhone, uslugi } from "../data/firma";
 // Working photos cut out of family pictures; to be replaced by new portraits.
 import jarek from "../assets/zespol/jarek.png";
@@ -15,6 +17,7 @@ const photos = { Jarek: jarek, Piotr: piotr };
   title={`${firma.name}: warsztat samochodowy, Szymany koło Szczytna`}
   description={`Rodzinny warsztat samochodowy w Szymanach koło Szczytna: mechanika, elektryka i wulkanizacja. Otwarte ${firma.hours.days} ${firma.hours.label}. Odbiór auta do ${firma.pickupKm} km.`}
 >
+  <Symbole />
   <div class="intro">
     <section class="stage" aria-labelledby="tytul">
       <h1 id="tytul" class="sr-only">{firma.name}, warsztat samochodowy w Szymanach koło Szczytna</h1>
@@ -30,7 +33,7 @@ const photos = { Jarek: jarek, Piotr: piotr };
     <div class="mb-10 max-w-176">
       <p class="kicker">Szymany koło Szczytna</p>
       <h2 id="zespol-tytul" class="h2">Jarek i Piotr</h2>
-      <p class="mt-3 mb-0 text-muted">Rodzinny warsztat ojca i syna. Mechanika, elektryka i wulkanizacja aut osobowych różnych marek, {firma.hours.days} {firma.hours.label}.</p>
+      <p class="inicjal mt-4 mb-0 text-muted">Rodzinny warsztat ojca i syna. Mechanika, elektryka i wulkanizacja aut osobowych różnych marek, {firma.hours.days} {firma.hours.label}.</p>
     </div>
     <div class="grid gap-10 overflow-clip [grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))]">
       {firma.people.map((p) => (
@@ -43,35 +46,46 @@ const photos = { Jarek: jarek, Piotr: piotr };
     </div>
   </section>
 
-  <section id="uslugi" class="wrap pb-16" aria-labelledby="uslugi-tytul">
-    <h2 id="uslugi-tytul" class="h2 mb-6">Co naprawiamy</h2>
-    <ul class="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))]">
+  <div class="wrap" aria-hidden="true"><div class="pas"></div></div>
+
+  <section id="uslugi" class="wrap py-16" aria-labelledby="uslugi-tytul">
+    <p class="kicker rotate-[1.2deg]">Auta osobowe różnych marek</p>
+    <h2 id="uslugi-tytul" class="h2 mb-8">Co naprawiamy</h2>
+    <ul class="m-0 grid list-none gap-5 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))]">
       {uslugi.map((u) => (
-        <li class="rounded-2xl bg-card px-6 py-5">
-          <h3 class="font-rs text-lg font-bold">{u.t}</h3>
-          <p class="mt-1 mb-0 text-[.9375rem] text-muted">{u.d}</p>
+        <li class="plytka flex items-start gap-4 px-6 py-6">
+          <Ikona nazwa={u.ikona} class="size-12 flex-none" />
+          <div>
+            <h3 class="font-rs text-lg font-bold leading-snug">{u.t}</h3>
+            <p class="mt-1 mb-0 text-[.9375rem] text-muted">{u.d}</p>
+          </div>
         </li>
       ))}
     </ul>
   </section>
 
   <section id="odbior" class="wrap pb-16" aria-labelledby="odbior-tytul">
-    <h2 id="odbior-tytul" class="h2 mb-3">Odbierzemy auto i odwieziemy cię do domu</h2>
-    <p class="m-0 max-w-176 text-muted">Po umówieniu odbierzemy samochód spod domu, do {firma.pickupKm} km od warsztatu. Gdy zostawisz auto u nas, odwieziemy cię do domu.</p>
+    <div class="plytka -rotate-[.4deg] px-8 py-8 sm:px-10">
+      <h2 id="odbior-tytul" class="h2 mb-3">Odbierzemy auto i odwieziemy cię do domu</h2>
+      <p class="m-0 max-w-176 text-muted">Po umówieniu odbierzemy samochód spod domu, do {firma.pickupKm} km od warsztatu. Gdy zostawisz auto u nas, odwieziemy cię do domu.</p>
+    </div>
   </section>
 
-  <section id="kontakt" class="wrap flex flex-wrap items-center justify-between gap-8 py-16" aria-labelledby="kontakt-tytul">
-    <div>
+  <div class="wrap" aria-hidden="true"><div class="pas"></div></div>
+
+  <section id="kontakt" class="wrap py-16" aria-labelledby="kontakt-tytul">
+    <div class="zlecenie">
       <h2 id="kontakt-tytul" class="h2">Zadzwoń i umów termin</h2>
-      <p class="mt-2 mb-0 text-muted">
-        <a href={firma.maps}>{firma.address.street}, {firma.address.postalCode} {firma.address.city}</a><br />
-        {firma.hours.days} {firma.hours.label}, w niedzielę tylko nagłe awarie
-      </p>
-    </div>
-    <div class="flex flex-wrap gap-3">
-      {firma.people.map((p, i) => (
-        <a href={p.href} class:list={["btn", i === 0 ? "btn-red" : "btn-line"]}>{p.name} {p.phone}</a>
-      ))}
+      <ul class="nakretki mt-5 text-muted">
+        <li><a href={firma.maps}>{firma.address.street}, {firma.address.postalCode} {firma.address.city}</a></li>
+        <li>{firma.hours.days} {firma.hours.label}</li>
+        <li>w niedzielę tylko nagłe awarie</li>
+      </ul>
+      <div class="zlecenie-stopka">
+        {firma.people.map((p, i) => (
+          <a href={p.href} class:list={["btn", i === 0 ? "btn-red" : "btn-line"]}>{p.name} {p.phone}</a>
+        ))}
+      </div>
     </div>
   </section>
 </Base>
