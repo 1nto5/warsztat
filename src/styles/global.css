@@ -333,6 +333,15 @@ body {
     /* Inset 0: by default the timeline would shrink the view by the html's
        scroll-padding-top, and the lift would start mid-way. */
     .intro { height: 200svh; view-timeline: --intro block; view-timeline-inset: 0; }
+    /* The stage centres the button and the lift, so below the lettering it
+       has half the spare height plus its bottom padding. The next section
+       moves up over that empty part: spare = 100svh - padding (6rem) -
+       button and gap (5rem) - the lift's height (its width × 960/1088,
+       capped by .lift's max-height). */
+    .intro {
+      --lift-h: min(min(60rem, 94vw) * .8824, 100svh - 10rem);
+      margin-block-end: calc(-1 * max(0px, (100svh - 11rem - var(--lift-h)) / 2 + 1.5rem));
+    }
     .stage { position: sticky; top: 0; }
     .lift-arms, .scroll-cue, .site-header.is-home {
       animation-timing-function: linear;
