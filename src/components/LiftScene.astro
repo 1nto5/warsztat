@@ -2,8 +2,7 @@
 /**
  * The intro picture: a two-post lift with the logo car hovering over its
  * pads and the lettering under the floor. `.lift-arms` is what rises on
- * scroll (global.css); `.lift-car` drives in once and `.lift-hover` bobs a
- * few times. Workshop tools float up under the car as it rises
+ * scroll (global.css); `.lift-hover` bobs the car a few times. Workshop tools float up under the car as it rises
  * (Narzedzia.astro). Decorative: the page's h1 names the company.
  *
  * Drawn like the tools: black parts with lighter grooves and details
@@ -99,7 +98,7 @@ const SIDES = [
     ))}
     <!-- The car hovers: a soft shadow on the pads, a gap between. -->
     <ellipse cx="400" cy="114" rx="330" ry="5" style="fill:var(--ink)" opacity=".12"></ellipse>
-    <g class="lift-car" transform="translate(16 -60)">
+    <g transform="translate(16 -60)">
       <g class="lift-hover"><g fill="#ff1616"><path d="M10 148 C 14 134 40 122 80 110 C 120 98 160 92 200 90 C 360 88 560 80 768 70 L 768 81 C 560 89 360 94 200 95 C 160 96 120 103 84 114 C 48 126 22 138 14 150 Z"/><path d="M286 84 C 330 52 380 28 440 22 C 500 18 560 26 600 34 L 702 62 L 690 65 C 640 56 600 50 560 45 C 520 32 480 28 440 28 C 380 31 332 56 292 86 Z"/><path d="M514 41 L 532 41 L 526 80 L 507 80 Z"/><path d="M546 79 L 596 59 L 600 63 L 556 80 Z"/><path d="M322 82 L 324 70 C 332 66 344 66 352 70 L 350 76 C 342 73 334 73 330 76 L 330 82 Z"/><path d="M88 154 C 108 118 192 118 214 154 C 190 127 112 127 88 154 Z"/><path d="M584 154 C 604 118 688 118 710 154 C 686 127 608 127 584 154 Z"/></g><g fill="none" stroke="#ff1616" stroke-linecap="round"><path stroke-width="5.5" d="M520 100 C 524 120 521 136 511 152"/><path stroke-width="5.5" d="M560 150 L 578 140"/></g><g style="fill:var(--logo-detail);stroke:var(--logo-detail)" stroke-linecap="round"><path stroke="none" d="M26 146 C 46 146 68 132 88 115 C 76 136 54 151 34 151 Z"/><path fill="none" stroke-width="5" d="M18 141 L 40 143"/><path fill="none" stroke-width="6" d="M731 90 C 736 104 744 113 758 112 L 766 106"/></g></g>
     </g>
   </g>
