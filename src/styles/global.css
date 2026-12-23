@@ -27,9 +27,14 @@
   --logo-text: #111;
   --kicker-edge: transparent;
 }
-/* Without light-dark() (before 2024): the same pairs by media query. */
+/* The switch in the header (Header.astro) sets data-motyw on <html> and
+   with it the colour scheme every light-dark() pair follows. */
+:root[data-motyw="light"] { color-scheme: light; }
+:root[data-motyw="dark"] { color-scheme: dark; }
+/* Without light-dark() (before 2024): the same pairs by media query, and
+   no switch. :where() keeps it below the light-dark() block. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(:where([data-motyw="light"])) {
     --bg: #16171a;
     --surface: #1d1f23;
     --card: #24262b;
@@ -287,7 +292,14 @@ body {
     object-fit: cover;
     filter: grayscale(.75) sepia(.3) contrast(.95);
   }
-  @media (prefers-color-scheme: dark) { .mapa img { filter: invert(.88) hue-rotate(180deg) grayscale(.7); } }
+  @media (prefers-color-scheme: dark) { :root:not([data-motyw="light"]) .mapa img { filter: invert(.88) hue-rotate(180deg) grayscale(.7); } }
+  :root[data-motyw="dark"] .mapa img { filter: invert(.88) hue-rotate(180deg) grayscale(.7); }
+  /* The switch is a nut like the footer's links; its icon shows the scheme
+     a press brings. */
+  .motyw { border: 0; cursor: pointer; }
+  .motyw[hidden] { display: none; }
+  .motyw[aria-pressed="true"] .motyw-ksiezyc, .motyw[aria-pressed="false"] .motyw-slonce { display: none; }
+  @supports not (color: light-dark(white, black)) { .motyw { display: none; } }
   .mapa-pinezka { position: absolute; left: 50%; top: 50%; width: 2.5rem; translate: -50% -100%; filter: drop-shadow(0 3px 2px rgb(0 0 0 / .35)); }
   .zlecenie-stopka {
     display: flex;

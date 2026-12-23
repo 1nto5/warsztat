@@ -64,6 +64,16 @@ const jsonLd = {
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2e6da" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16171a" />
+    <script is:inline>
+      // The scheme picked with the header's switch, before the page paints.
+      try {
+        const m = localStorage.getItem("motyw");
+        if (m === "light" || m === "dark") {
+          document.documentElement.dataset.motyw = m;
+          for (const t of document.querySelectorAll('meta[name="theme-color"]')) t.content = m === "dark" ? "#16171a" : "#f2e6da";
+        }
+      } catch {}
+    </script>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
