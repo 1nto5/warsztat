@@ -25,6 +25,7 @@
   --ink: #111;
   --logo-detail: #111;
   --logo-text: #111;
+  --kicker-edge: transparent;
 }
 /* Without light-dark() (before 2024): the same pairs by media query. */
 @media (prefers-color-scheme: dark) {
@@ -40,6 +41,7 @@
     --ink: #d9d4cd;
     --logo-detail: #d9d4cd;
     --logo-text: #fff;
+    --kicker-edge: #3a3c42;
   }
 }
 @supports (color: light-dark(white, black)) {
@@ -55,6 +57,7 @@
     --ink: light-dark(#111, #d9d4cd);
     --logo-detail: light-dark(#111, #d9d4cd);
     --logo-text: light-dark(#111, #fff);
+    --kicker-edge: light-dark(transparent, #3a3c42);
   }
 }
 
@@ -134,7 +137,7 @@ body {
     letter-spacing: .18em;
     text-transform: uppercase;
     text-shadow: 0 1px 0 rgb(0 0 0 / .8), 0 -1px 0 rgb(255 255 255 / .2);
-    box-shadow: inset 0 0 0 1px light-dark(transparent, #3a3c42), 0 1px 2px rgb(0 0 0 / .25);
+    box-shadow: inset 0 0 0 1px var(--kicker-edge), 0 1px 2px rgb(0 0 0 / .25);
     rotate: -1deg;
   }
 
@@ -294,7 +297,7 @@ body {
   position: relative;
   box-sizing: border-box;
   /* Grows with large text instead of spilling. */
-  min-height: max(100svh, 32rem);
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -395,7 +398,8 @@ body {
     /* The label prints out from the left. */
     .kicker { animation-name: druk; animation-timing-function: steps(10, end); animation-range: entry 40% cover 35%; }
     /* Plates come up and swing before they settle, a column at a time. */
-    .plytka { animation-name: zawieszenie; animation-range: cover var(--d, 0%) cover calc(var(--d, 0%) + 30%); }
+    /* On entry, so the last row settles even in a very tall window. */
+    .plytka { animation-name: zawieszenie; animation-range: entry var(--d, 0%) entry calc(var(--d, 0%) + 80%); }
     /* The warning stripes slide along with the scroll. */
     .pas::before { animation-name: pas-jazda; animation-timing-function: linear; animation-range: cover 0% cover 100%; }
     /* The nuts screw on, one after another. On entry, as the list sits at
@@ -409,7 +413,7 @@ body {
     .zlecenie { animation-name: wydruk; animation-range: entry 0% entry 50%; }
     /* Each icon does its one thing once its card has landed (Ikona.astro). */
     .ikona { view-timeline: --ikona block; }
-    .ikona [class^="ik-"] { transform-box: view-box; animation-timeline: --ikona; animation-range: cover 32% cover 52%; }
+    .ikona [class^="ik-"] { transform-box: view-box; animation-timeline: --ikona; animation-range: cover 10% cover 22%; }
     .ik-igla { transform-origin: 24px 32px; animation-name: ik-igla; }
     .ik-klucz, .ik-kolo, .ik-tarcza { transform-origin: 24px 24px; }
     .ik-klucz { animation-name: ik-cwierc; }

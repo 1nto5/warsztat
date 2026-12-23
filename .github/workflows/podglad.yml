@@ -1,6 +1,6 @@
 # Preview for showing the site: GitHub Pages of this repo, which on the
-# owner's custom domain is served at adrianantosiak.pl/warsztat/. The build
-# gets that path as its base and a noindex; the real site will deploy
+# owner's custom domain is served at adrianantosiak.pl/<repo name>/, so the
+# repo is named `warsztat`. The build gets that path as its base and a noindex; the real site will deploy
 # elsewhere (Cloudflare Pages) from the same code without BASE_PATH.
 name: Preview on GitHub Pages
 
@@ -16,18 +16,21 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run build
         env:
-          BASE_PATH: /warsztat
+          BASE_PATH: /${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
