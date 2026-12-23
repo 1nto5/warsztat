@@ -36,7 +36,7 @@ const photos = { Jarek: jarek, Piotr: piotr };
     <div class="grid gap-10 [grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))]">
       {firma.people.map((p) => (
         <article class="who text-center">
-          <div class="relative mx-auto w-fit">
+          <div class="relative mx-auto max-w-80">
             <Portrait src={photos[p.name]} name={p.name} id={p.name.toLowerCase()} />
             <p class:list={["kicker plakietka", p.plakietka === "syn" && "plakietka-prawa"]}>{p.plakietka}</p>
           </div>
