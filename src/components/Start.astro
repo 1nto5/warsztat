@@ -1,23 +1,17 @@
 ---
-/** The home page's content; previews render it with other tools (podglad/). */
 import Base from "../layouts/Base.astro";
 import LiftScene from "./LiftScene.astro";
 import Portrait from "./Portrait.astro";
-import type { Wariant } from "./Narzedzia.astro";
 import { firma, mainPhone, uslugi } from "../data/firma";
 // Working photos cut out of family pictures; to be replaced by new portraits.
 import jarek from "../assets/zespol/jarek.png";
 import piotr from "../assets/zespol/piotr.png";
 
 const photos = { Jarek: jarek, Piotr: piotr };
-
-interface Props { narzedzia?: Wariant | undefined; noindex?: boolean }
-const { narzedzia, noindex = false } = Astro.props;
 ---
 
 <Base
   home
-  noindex={noindex}
   title={`${firma.name}: warsztat samochodowy, Szymany koło Szczytna`}
   description={`Rodzinny warsztat samochodowy w Szymanach koło Szczytna: mechanika, elektryka i wulkanizacja. Otwarte ${firma.hours.days} ${firma.hours.label}. Odbiór auta do ${firma.pickupKm} km.`}
 >
@@ -25,7 +19,7 @@ const { narzedzia, noindex = false } = Astro.props;
     <section class="stage" aria-labelledby="tytul">
       <h1 id="tytul" class="sr-only">{firma.name}, warsztat samochodowy w Szymanach koło Szczytna</h1>
       <a href={mainPhone.href} class="btn btn-red">Zadzwoń {mainPhone.phone}</a>
-      <LiftScene narzedzia={narzedzia} />
+      <LiftScene />
       <a href="#zespol" class="scroll-cue" aria-label="Przewiń w dół">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"></path></svg>
       </a>
@@ -80,5 +74,4 @@ const { narzedzia, noindex = false } = Astro.props;
       ))}
     </div>
   </section>
-  <slot />
 </Base>

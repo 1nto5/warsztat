@@ -1,73 +1,47 @@
 ---
 /**
- * Workshop tools that appear under the car while the lift raises it, drawn
- * in the logo's style: black shapes with the logo's red. Three variants to
- * choose from (Adrian, 23.12.2026):
- *
- * - tablica: a pegboard fades in and the tools pop onto it one by one;
- * - podloga: a tyre rolls in, a toolbox slides in, a spanner and a nut drop;
- * - powietrze: tools float up from the floor, turning, each at its own pace.
+ * Workshop tools that float up under the car while the lift raises it,
+ * turning, each at its own pace (Adrian chose this of three variants,
+ * 23.12.2026). Drawn in the logo's style: black shapes with the logo's red.
  *
  * Rendered inside LiftScene's SVG, behind the car. Each moving part is a
- * `.nz` group with its keyframes and its slice of the intro's scroll in
- * `--a` / `--b` (global.css). Without motion the tools are not shown.
+ * `.nz` group; its slice of the intro's scroll is `--a` / `--b`, how far below
+ * it starts `--dy`, how much it turns `--rot` (global.css). Without motion
+ * the tools are not shown.
  */
-export type Wariant = "tablica" | "podloga" | "powietrze";
-
-interface Props { wariant: Wariant }
-const { wariant } = Astro.props;
-
 interface Item {
   /** Which tool (#t-… below). */
-  t: "klucz" | "kolo" | "srubokret" | "mlotek" | "nakretka" | "skrzynka";
+  t: "klucz" | "kolo" | "srubokret" | "mlotek" | "nakretka";
   x: number;
   y: number;
   /** The tool's own resting angle and size. */
   rot?: number;
   s?: number;
-  /** Keyframes, the scroll slice in % of the intro, and their parameters. */
-  anim: "pop" | "toczenie" | "wjazd" | "upadek" | "wznoszenie";
+  /** Slice of the intro in %, start offset below, turn on the way up. */
   a: number;
   b: number;
-  vars?: Record<string, string>;
+  dy: number;
+  turn: number;
 }
 
-const warianty: Record<Wariant, Item[]> = {
-  tablica: [
-    { t: "klucz", x: 110, y: 70, rot: 90, s: 0.5, anim: "pop", a: 35, b: 50 },
-    { t: "klucz", x: 165, y: 70, rot: 90, s: 0.6, anim: "pop", a: 40, b: 55 },
-    { t: "klucz", x: 228, y: 70, rot: 90, s: 0.7, anim: "pop", a: 45, b: 60 },
-    { t: "mlotek", x: 325, y: 70, rot: -90, s: 0.8, anim: "pop", a: 50, b: 65 },
-    { t: "srubokret", x: 410, y: 70, rot: 90, s: 0.8, anim: "pop", a: 55, b: 70 },
-    { t: "srubokret", x: 455, y: 70, rot: 90, s: 0.65, anim: "pop", a: 60, b: 75 },
-    { t: "nakretka", x: 540, y: 10, s: 0.7, anim: "pop", a: 65, b: 80 },
-    { t: "nakretka", x: 540, y: 130, s: 0.55, anim: "pop", a: 68, b: 83 },
-    { t: "kolo", x: 660, y: 70, s: 0.95, anim: "pop", a: 70, b: 88 },
-  ],
-  podloga: [
-    { t: "kolo", x: 650, y: 180, anim: "toczenie", a: 15, b: 55, vars: { "--dx": "560px", "--rot": "535deg" } },
-    { t: "skrzynka", x: 130, y: 196, anim: "wjazd", a: 30, b: 65, vars: { "--dx": "-520px" } },
-    { t: "klucz", x: 370, y: 216, rot: 6, s: 0.8, anim: "upadek", a: 50, b: 80, vars: { "--dy": "-460px" } },
-    { t: "nakretka", x: 480, y: 222, s: 0.7, anim: "upadek", a: 60, b: 86, vars: { "--dy": "-520px" } },
-  ],
-  powietrze: [
-    { t: "klucz", x: 140, y: 40, rot: 25, s: 0.8, anim: "wznoszenie", a: 10, b: 60, vars: { "--dy": "190px", "--rot": "-200deg" } },
-    { t: "nakretka", x: 255, y: -30, s: 0.7, anim: "wznoszenie", a: 25, b: 65, vars: { "--dy": "230px", "--rot": "-240deg" } },
-    { t: "srubokret", x: 340, y: 150, rot: -20, s: 0.9, anim: "wznoszenie", a: 20, b: 70, vars: { "--dy": "90px", "--rot": "160deg" } },
-    { t: "klucz", x: 480, y: 10, rot: -35, s: 0.6, anim: "wznoszenie", a: 35, b: 80, vars: { "--dy": "200px", "--rot": "220deg" } },
-    { t: "mlotek", x: 570, y: 130, rot: 15, s: 0.8, anim: "wznoszenie", a: 15, b: 75, vars: { "--dy": "100px", "--rot": "140deg" } },
-    { t: "kolo", x: 700, y: 20, s: 0.55, anim: "wznoszenie", a: 30, b: 85, vars: { "--dy": "200px", "--rot": "-300deg" } },
-  ],
-};
+const items: Item[] = [
+  { t: "klucz", x: 140, y: 40, rot: 25, s: 0.8, a: 10, b: 60, dy: 190, turn: -200 },
+  { t: "nakretka", x: 255, y: -30, s: 0.7, a: 25, b: 65, dy: 230, turn: -240 },
+  { t: "srubokret", x: 340, y: 150, rot: -20, s: 0.9, a: 20, b: 70, dy: 90, turn: 160 },
+  { t: "klucz", x: 480, y: 10, rot: -35, s: 0.6, a: 35, b: 80, dy: 200, turn: 220 },
+  { t: "mlotek", x: 570, y: 130, rot: 15, s: 0.8, a: 15, b: 75, dy: 100, turn: 140 },
+  { t: "kolo", x: 700, y: 40, s: 1, a: 30, b: 85, dy: 200, turn: -300 },
+];
 
-const items = warianty[wariant];
-const styl = (i: Item) =>
-  [`--a:${i.a}%`, `--b:${i.b}%`, `animation-name:nz-${i.anim}`, ...Object.entries(i.vars ?? {}).map(([k, v]) => `${k}:${v}`)].join(";");
+const styl = (i: Item) => `--a:${i.a}%;--b:${i.b}%;--dy:${i.dy}px;--rot:${i.turn}deg`;
 const hex = (r: number, cx = 0) =>
   Array.from({ length: 6 }, (_, k) => {
     const a = (k * Math.PI) / 3;
     return `${(cx + r * Math.cos(a)).toFixed(2)},${(r * Math.sin(a)).toFixed(2)}`;
   }).join(" ");
+/** Tread grooves round the tyre, and the wheel's five spokes and nuts. */
+const bieznik = Array.from({ length: 36 }, (_, k) => k * 10);
+const piec = Array.from({ length: 5 }, (_, k) => k * 72);
 ---
 
 <g class="narzedzia">
@@ -82,9 +56,6 @@ const hex = (r: number, cx = 0) =>
       <rect x="-30" y="-30" width="60" height="60" fill="#fff"></rect>
       <circle r="11" fill="#000"></circle>
     </mask>
-    <pattern id="p-dziurki" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="14" cy="14" r="3" style="fill:var(--soft)"></circle>
-    </pattern>
 
     <!-- Combination spanner: ring end left, open end right. -->
     <g id="t-klucz" mask="url(#m-klucz)" style="fill:var(--ink)">
@@ -92,13 +63,27 @@ const hex = (r: number, cx = 0) =>
       <circle cx="-100" cy="0" r="25"></circle>
       <circle cx="100" cy="0" r="27"></circle>
     </g>
-    <!-- Tyre with tread, rim, five spokes, red hub. -->
-    <g id="t-kolo" style="fill:none;stroke:var(--ink)">
-      <circle r="49" stroke-width="22"></circle>
-      <circle r="60" stroke-width="4" stroke-dasharray="7 6"></circle>
-      <circle r="33" stroke-width="4"></circle>
-      <path d="M0 -10V-31 M9.5 -3.1L29.5 -9.6 M5.9 8.1L18.2 25.1 M-5.9 8.1L-18.2 25.1 M-9.5 -3.1L-29.5 -9.6" stroke-width="5" stroke-linecap="round"></path>
-      <circle r="8" style="fill:#ff1616;stroke:none"></circle>
+    <!-- Wheel: tyre with tread and a sidewall line, alloy rim with five
+         tapered spokes, the brake disc and the red calliper behind them,
+         hub with five nuts and a red cap. -->
+    <g id="t-kolo">
+      <path d="M61 0A61 61 0 1 0-61 0A61 61 0 1 0 61 0ZM40 0A40 40 0 1 1-40 0A40 40 0 1 1 40 0Z" fill-rule="evenodd" style="fill:var(--ink)"></path>
+      <g style="stroke:var(--soft)" stroke-width="2.4" stroke-linecap="round" opacity=".7">
+        {bieznik.map((a) => <path d="M0-58.5V-53" transform={`rotate(${a})`}></path>)}
+      </g>
+      <circle r="49" stroke-width="1.5" style="fill:none;stroke:var(--soft)"></circle>
+      <circle r="40" style="fill:var(--surface)"></circle>
+      <circle r="31" stroke-width="2" style="fill:var(--soft);stroke:var(--surface)"></circle>
+      <path d="M-30.8-14.4A34 34 0 0 1-14.4-30.8L-10.1-21.8A24 24 0 0 0-21.8-10.1Z" stroke-width="3" stroke-linejoin="round" style="fill:#ff1616;stroke:#ff1616"></path>
+      <g style="fill:var(--ink)">
+        {piec.map((a) => <polygon points="-3.6,-9 3.6,-9 6.5,-37 -6.5,-37" transform={`rotate(${a})`}></polygon>)}
+        <circle r="12"></circle>
+      </g>
+      <circle r="39" stroke-width="3" style="fill:none;stroke:var(--ink)"></circle>
+      <g style="fill:var(--surface)">
+        {piec.map((a) => <circle cx="0" cy="-7.5" r="1.9" transform={`rotate(${a + 36})`}></circle>)}
+      </g>
+      <circle r="4.5" style="fill:#ff1616"></circle>
     </g>
     <!-- Screwdriver: red handle left. -->
     <g id="t-srubokret">
@@ -117,21 +102,8 @@ const hex = (r: number, cx = 0) =>
     </g>
     <!-- Nut. -->
     <polygon id="t-nakretka" points={hex(26)} mask="url(#m-nakretka)" style="fill:var(--ink)"></polygon>
-    <!-- Toolbox: red box, black lid band, handle and latches. -->
-    <g id="t-skrzynka">
-      <rect x="-80" y="-40" width="160" height="80" rx="6" style="fill:#ff1616"></rect>
-      <g style="fill:var(--ink)">
-        <rect x="-84" y="-46" width="168" height="18" rx="5"></rect>
-        <rect x="-52" y="-30" width="10" height="14" rx="2"></rect>
-        <rect x="42" y="-30" width="10" height="14" rx="2"></rect>
-      </g>
-      <path d="M-34 -46 V-62 H34 V-46" style="fill:none;stroke:var(--ink)" stroke-width="9" stroke-linejoin="round"></path>
-    </g>
   </defs>
 
-  {wariant === "tablica" && (
-    <rect class="nz" x="40" y="-70" width="728" height="280" rx="12" style="--a:15%;--b:35%;animation-name:nz-pojawienie;fill:url(#p-dziurki);stroke:var(--soft)" stroke-width="3"></rect>
-  )}
   {items.map((i) => (
     <g transform={`translate(${i.x} ${i.y})`}>
       <g class="nz" style={styl(i)}>

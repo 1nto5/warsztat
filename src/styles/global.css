@@ -134,11 +134,12 @@ a:hover { color: var(--accent); }
     }
     .site-header.is-home:focus-within { translate: 0 0 !important; visibility: visible !important; }
 
-    /* Tools under the car (Narzedzia.astro): each in its slice of the intro. */
+    /* Tools under the car (Narzedzia.astro): each floats up in its slice of the intro. */
     .narzedzia { display: inline; }
     .nz {
       transform-box: fill-box;
       transform-origin: center;
+      animation-name: nz-wznoszenie;
       animation-timing-function: ease-out;
       animation-fill-mode: both;
       animation-timeline: --intro;
@@ -152,21 +153,6 @@ a:hover { color: var(--accent); }
 }
 
 @keyframes drive-in { from { translate: -1500px 0; } }
-@keyframes nz-pojawienie { from { opacity: 0; } }
-@keyframes nz-pop {
-  from { opacity: 0; scale: .5; rotate: -14deg; }
-  70% { opacity: 1; scale: 1.06; rotate: 3deg; }
-  to { opacity: 1; scale: 1; rotate: 0deg; }
-}
-@keyframes nz-toczenie { from { translate: var(--dx) 0; rotate: var(--rot); } }
-@keyframes nz-wjazd { from { translate: var(--dx) 0; } }
-@keyframes nz-upadek {
-  from { translate: 0 var(--dy); opacity: 0; }
-  15% { opacity: 1; }
-  70% { translate: 0 0; }
-  84% { translate: 0 -18px; }
-  to { translate: 0 0; opacity: 1; }
-}
 @keyframes nz-wznoszenie {
   from { translate: 0 var(--dy); rotate: var(--rot); opacity: 0; }
   30% { opacity: 1; }
