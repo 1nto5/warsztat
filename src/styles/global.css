@@ -1,7 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource/alfa-slab-one";
-@import "@fontsource-variable/roboto-slab";
-@import "@fontsource-variable/inter";
+@import "./fonts.css";
 
 /* ---------------------------------------------------------------------------
    Tokens. The beige and the red come from the logo. Light and dark follow the
