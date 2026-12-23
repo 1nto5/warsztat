@@ -8,7 +8,7 @@ export const firma = {
   name: "Auto Serwis Antosiak",
   address: { street: "Szymany 20C", postalCode: "12-100", city: "Szczytno", locality: "Szymany" },
   people: [
-    { name: "Jarek", role: "właściciel", plakietka: "ojciec", phone: "504 244 319", href: "tel:+48504244319" },
+    { name: "Jarek", role: "właściciel", plakietka: "tata", phone: "504 244 319", href: "tel:+48504244319" },
     { name: "Piotr", role: "syn Jarka", plakietka: "syn", phone: "786 965 185", href: "tel:+48786965185" },
   ],
   /** Monday to Saturday; Sunday only for breakdowns, by phone. */

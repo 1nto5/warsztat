@@ -251,6 +251,9 @@ p { text-wrap: pretty; }
   padding: 1.5rem 1rem 4.5rem;
 }
 .lift { width: min(60rem, 94vw); height: auto; max-height: calc(100svh - 10rem); overflow: visible; }
+/* Tata / syn: a label stuck on the portrait's side, over the red arch. */
+.plakietka { position: absolute; top: 58%; left: -.5rem; margin: 0; font-size: .9375rem; rotate: -7deg; }
+.plakietka-prawa { left: auto; right: -.5rem; rotate: 6deg; }
 /* The place, as a label in the stage's top left corner. */
 .miejsce { position: absolute; top: 1.25rem; left: clamp(1rem, 4vw, 2.5rem); margin: 0; }
 .scroll-cue { position: absolute; bottom: .75rem; left: 50%; translate: -50% 0; display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--muted); border-radius: 999px; }

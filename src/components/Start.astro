@@ -36,10 +36,12 @@ const photos = { Jarek: jarek, Piotr: piotr };
     <div class="grid gap-10 [grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))]">
       {firma.people.map((p) => (
         <div class="who text-center">
-          <Portrait src={photos[p.name]} name={p.name} id={p.name.toLowerCase()} />
+          <div class="relative mx-auto w-fit">
+            <Portrait src={photos[p.name]} name={p.name} id={p.name.toLowerCase()} />
+            <p class:list={["kicker plakietka", p.plakietka === "syn" && "plakietka-prawa"]}>{p.plakietka}</p>
+          </div>
           <h3 class="mt-3 font-slab text-[1.75rem] font-normal">{p.name}</h3>
-          <p class:list={["kicker mt-2", p.plakietka === "syn" && "rotate-[1.5deg]"]}>{p.plakietka}</p>
-          <div><a href={p.href} class="btn btn-line">{p.phone}</a></div>
+          <a href={p.href} class="btn btn-line mt-3">{p.phone}</a>
         </div>
       ))}
     </div>
