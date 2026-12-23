@@ -4,6 +4,7 @@ import LiftScene from "./LiftScene.astro";
 import Portrait from "./Portrait.astro";
 import Symbole from "./Symbole.astro";
 import Ikona from "./Ikona.astro";
+import Mapa from "./Mapa.astro";
 import { firma, mainPhone, uslugi } from "../data/firma";
 // Working photos cut out of family pictures; to be replaced by new portraits.
 import jarek from "../assets/zespol/jarek.png";
@@ -21,6 +22,7 @@ const photos = { Jarek: jarek, Piotr: piotr };
   <div class="intro">
     <section class="stage" aria-labelledby="tytul">
       <h1 id="tytul" class="sr-only">{firma.name}, warsztat samochodowy w Szymanach koło Szczytna</h1>
+      <p class="kicker miejsce">Szymany koło Szczytna</p>
       <a href={mainPhone.href} class="btn btn-red">Zadzwoń {mainPhone.phone}</a>
       <LiftScene />
       <a href="#zespol" class="scroll-cue" aria-label="Przewiń w dół">
@@ -29,18 +31,15 @@ const photos = { Jarek: jarek, Piotr: piotr };
     </section>
   </div>
 
-  <section id="zespol" class="wrap py-20" aria-labelledby="zespol-tytul">
-    <div class="mb-10 max-w-176">
-      <p class="kicker">Szymany koło Szczytna</p>
-      <h2 id="zespol-tytul" class="h2">Jarek i Piotr</h2>
-      <p class="mt-4 mb-0 text-muted"><span class="inicjal">R</span>odzinny warsztat ojca i syna. Mechanika, elektryka i wulkanizacja aut osobowych różnych marek, {firma.hours.days} {firma.hours.label}.</p>
-    </div>
-    <div class="grid gap-10 overflow-clip [grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))]">
+  <section id="zespol" class="wrap pt-6 pb-16" aria-labelledby="zespol-tytul">
+    <h2 id="zespol-tytul" class="sr-only">Jarek i Piotr</h2>
+    <div class="grid gap-10 [grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))]">
       {firma.people.map((p) => (
         <div class="who text-center">
           <Portrait src={photos[p.name]} name={p.name} id={p.name.toLowerCase()} />
           <h3 class="mt-3 font-slab text-[1.75rem] font-normal">{p.name}</h3>
-          <a href={p.href} class="btn btn-line mt-3">{p.phone}</a>
+          <p class:list={["kicker mt-2", p.plakietka === "syn" && "rotate-[1.5deg]"]}>{p.plakietka}</p>
+          <div><a href={p.href} class="btn btn-line">{p.phone}</a></div>
         </div>
       ))}
     </div>
@@ -49,43 +48,36 @@ const photos = { Jarek: jarek, Piotr: piotr };
   <div class="wrap" aria-hidden="true"><div class="pas"></div></div>
 
   <section id="uslugi" class="wrap py-16" aria-labelledby="uslugi-tytul">
+    <h2 id="uslugi-tytul" class="sr-only">Co naprawiamy</h2>
     <p class="kicker rotate-[1.2deg]">Auta osobowe różnych marek</p>
-    <h2 id="uslugi-tytul" class="h2 mb-8">Co naprawiamy</h2>
-    <ul class="m-0 grid list-none gap-5 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))]">
+    <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:gap-5 md:grid-cols-4">
       {uslugi.map((u) => (
-        <li class="plytka flex items-start gap-4 px-6 py-6">
-          <Ikona nazwa={u.ikona} class="size-12 flex-none" />
-          <div>
-            <h3 class="font-rs text-lg font-bold leading-snug">{u.t}</h3>
-            <p class="mt-1 mb-0 text-[.9375rem] text-muted">{u.d}</p>
-          </div>
+        <li class="plytka flex flex-col items-center gap-3 px-4 pt-8 pb-7 text-center sm:gap-4 sm:px-6 sm:pt-9 sm:pb-8">
+          <Ikona nazwa={u.ikona} class="size-14 sm:size-18" />
+          <h3 class="font-rs text-lg font-bold leading-snug">{u.t}</h3>
         </li>
       ))}
     </ul>
   </section>
 
-  <section id="odbior" class="wrap pb-16" aria-labelledby="odbior-tytul">
-    <div class="plytka px-8 py-8 [--tilt:-.4deg] sm:px-10">
-      <h2 id="odbior-tytul" class="h2 mb-3">Odbierzemy auto i odwieziemy cię do domu</h2>
-      <p class="m-0 max-w-176 text-muted">Po umówieniu odbierzemy samochód spod domu, do {firma.pickupKm} km od warsztatu. Gdy zostawisz auto u nas, odwieziemy cię do domu.</p>
-    </div>
-  </section>
-
   <div class="wrap" aria-hidden="true"><div class="pas"></div></div>
 
   <section id="kontakt" class="wrap py-16" aria-labelledby="kontakt-tytul">
-    <div class="zlecenie">
-      <h2 id="kontakt-tytul" class="h2">Zadzwoń i umów termin</h2>
-      <ul class="nakretki mt-5 text-muted">
-        <li><a href={firma.maps}>{firma.address.street}, {firma.address.postalCode} {firma.address.city}</a></li>
-        <li>{firma.hours.days} {firma.hours.label}</li>
-        <li>w niedzielę tylko nagłe awarie</li>
-      </ul>
-      <div class="zlecenie-stopka">
-        {firma.people.map((p, i) => (
-          <a href={p.href} class:list={["btn", i === 0 ? "btn-red" : "btn-line"]}>{p.name} {p.phone}</a>
-        ))}
+    <div class="zlecenie grid gap-10 md:grid-cols-2 md:items-center">
+      <div>
+        <h2 id="kontakt-tytul" class="h2">Zadzwoń i umów termin</h2>
+        <ul class="nakretki mt-5 text-muted">
+          <li>{firma.address.street}, {firma.address.postalCode} {firma.address.city}</li>
+          <li>{firma.hours.days} {firma.hours.label}</li>
+          <li>w niedzielę tylko nagłe awarie</li>
+        </ul>
+        <div class="zlecenie-stopka">
+          {firma.people.map((p, i) => (
+            <a href={p.href} class:list={["btn", i === 0 ? "btn-red" : "btn-line"]}>{p.name} {p.phone}</a>
+          ))}
+        </div>
       </div>
+      <Mapa />
     </div>
   </section>
 </Base>

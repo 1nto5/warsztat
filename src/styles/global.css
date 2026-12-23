@@ -78,7 +78,6 @@ p { text-wrap: pretty; }
    - .btn: a plate held by two screws, pressed down like a key;
    - .kicker: a label-maker strip, white letters on black tape;
    - .plytka: a plate with a screw in each corner;
-   - .inicjal: the paragraph's first letter on a black plate;
    - .nakretki: a list with nuts for bullets;
    - .pas: a warning stripe between sections;
    - .zlecenie: a repair ticket with a perforated top edge.
@@ -158,25 +157,6 @@ p { text-wrap: pretty; }
   .plytka:nth-child(4n + 3) { --tilt: .9deg; --d: 12%; }
   .plytka:nth-child(4n) { --tilt: -.35deg; --d: 18%; }
 
-  /* Red on black: 5.3:1. A real letter in a span, so it can move. */
-  .inicjal {
-    float: left;
-    rotate: -3deg;
-    margin: .2rem .7rem 0 0;
-    padding: .3rem .55rem .2rem;
-    border-radius: .35rem;
-    background-color: #111;
-    background-image:
-      radial-gradient(circle at 4px 4px, #555 0 1.5px, transparent 2px),
-      radial-gradient(circle at calc(100% - 4px) 4px, #555 0 1.5px, transparent 2px),
-      radial-gradient(circle at 4px calc(100% - 4px), #555 0 1.5px, transparent 2px),
-      radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), #555 0 1.5px, transparent 2px);
-    color: var(--color-red);
-    font-family: var(--font-slab);
-    font-size: 2.6em;
-    line-height: 1;
-  }
-
   .nakretki { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
   .nakretki li { display: flex; gap: .75rem; align-items: baseline; }
   .nakretki li::before {
@@ -220,6 +200,26 @@ p { text-wrap: pretty; }
   .nakretka-link svg { width: 1.35rem; height: 1.35rem; }
   /* The hex clips the focus outline, so focus turns the nut red as well. */
   .nakretka-link:hover, .nakretka-link:focus-visible { background: var(--color-red); color: var(--color-black); }
+  /* The map's picture in the page's tones; the pin's tip is the workshop. */
+  .mapa {
+    position: relative;
+    display: block;
+    overflow: clip;
+    aspect-ratio: 8 / 5;
+    border: 2px solid var(--line);
+    border-radius: .7rem .5rem .8rem .45rem;
+    rotate: -.8deg;
+    box-shadow: 1px 4px 0 var(--soft);
+  }
+  .mapa img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(.75) sepia(.3) contrast(.95);
+  }
+  @media (prefers-color-scheme: dark) { .mapa img { filter: invert(.88) hue-rotate(180deg) grayscale(.7); } }
+  .mapa-pinezka { position: absolute; left: 50%; top: 50%; width: 2.5rem; translate: -50% -100%; filter: drop-shadow(0 3px 2px rgb(0 0 0 / .35)); }
   .zlecenie-stopka {
     display: flex;
     flex-wrap: wrap;
@@ -251,6 +251,8 @@ p { text-wrap: pretty; }
   padding: 1.5rem 1rem 4.5rem;
 }
 .lift { width: min(60rem, 94vw); height: auto; max-height: calc(100svh - 10rem); overflow: visible; }
+/* The place, as a label in the stage's top left corner. */
+.miejsce { position: absolute; top: 1.25rem; left: clamp(1rem, 4vw, 2.5rem); margin: 0; }
 .scroll-cue { position: absolute; bottom: .75rem; left: 50%; translate: -50% 0; display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--muted); border-radius: 999px; }
 .scroll-cue svg { width: 1.75rem; height: 1.75rem; }
 
@@ -291,6 +293,14 @@ p { text-wrap: pretty; }
 
     /* Tools under the car (Narzedzia.astro): each floats up in its slice of the intro. */
     .narzedzia { display: inline; }
+    /* The place label slides in from the left as the lift goes up. */
+    .kicker.miejsce {
+      animation-name: miejsce-in;
+      animation-timing-function: cubic-bezier(.2, .7, .2, 1);
+      animation-fill-mode: both;
+      animation-timeline: --intro;
+      animation-range: contain 8% contain 35%;
+    }
     .nz {
       transform-box: fill-box;
       transform-origin: center;
@@ -302,11 +312,12 @@ p { text-wrap: pretty; }
     }
 
     .who { animation-name: who-in; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    .who:first-child { --from: -30vw; --rot: -8deg; }
-    .who:last-child { --from: 30vw; --rot: 8deg; }
+    /* They come in from the window's edges; <main> clips the overflow. */
+    .who:first-child { --from: max(-40vw, -32rem); --rot: -8deg; }
+    .who:last-child { --from: min(40vw, 32rem); --rot: 8deg; }
 
     /* The workshop parts come in once, as they scroll into view. */
-    .kicker, .plytka, .inicjal, .pas, .nakretki li::before, .zlecenie, .ikona [class^="ik-"] {
+    .kicker, .plytka, .pas, .nakretki li::before, .zlecenie, .ikona [class^="ik-"] {
       animation-fill-mode: both;
       animation-timing-function: ease-out;
       animation-timeline: view();
@@ -315,8 +326,6 @@ p { text-wrap: pretty; }
     .kicker { animation-name: druk; animation-timing-function: steps(10, end); animation-range: entry 40% cover 35%; }
     /* Plates come up and swing before they settle, a column at a time. */
     .plytka { animation-name: zawieszenie; animation-range: cover var(--d, 0%) cover calc(var(--d, 0%) + 30%); }
-    /* The first letter lands like a stamp. */
-    .inicjal { animation-name: pieczatka; animation-range: cover 10% cover 30%; }
     /* The warning stripes slide along with the scroll. */
     .pas { animation-name: pas-jazda; animation-timing-function: linear; animation-range: cover 0% cover 100%; }
     /* The nuts screw on, one after another. On entry, as the list sits at
@@ -325,7 +334,9 @@ p { text-wrap: pretty; }
     .nakretki li:nth-child(2)::before { animation-range: entry 30% entry 130%; }
     .nakretki li:nth-child(3)::before { animation-range: entry 60% entry 160%; }
     /* The ticket comes out of the printer from the top. */
-    .zlecenie { animation-name: wydruk; animation-range: entry 20% cover 40%; }
+    /* Done by the time it is half in view: it sits at the foot of the page,
+       and a later end left its lower part cut off there. */
+    .zlecenie { animation-name: wydruk; animation-range: entry 0% entry 50%; }
     /* Each icon does its one thing once its card has landed (Ikona.astro). */
     .ikona { view-timeline: --ikona block; }
     .ikona [class^="ik-"] { transform-box: view-box; animation-timeline: --ikona; animation-range: cover 32% cover 52%; }
@@ -341,17 +352,13 @@ p { text-wrap: pretty; }
   }
 }
 
+@keyframes miejsce-in { from { translate: calc(-100% - 3rem) 0; rotate: -8deg; } }
 @keyframes druk { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes zawieszenie {
   from { translate: 0 3rem; rotate: calc(var(--tilt, 0deg) - 6deg); opacity: 0; }
   55% { translate: 0 0; rotate: calc(var(--tilt, 0deg) + 2.5deg); opacity: 1; }
   80% { rotate: calc(var(--tilt, 0deg) - 1deg); }
   to { translate: 0 0; rotate: var(--tilt, 0deg); opacity: 1; }
-}
-@keyframes pieczatka {
-  from { translate: 0 -1.5rem; scale: 1.5; rotate: -14deg; opacity: 0; }
-  70% { translate: 0 0; scale: .94; rotate: -2deg; opacity: 1; }
-  to { scale: 1; rotate: -3deg; opacity: 1; }
 }
 @keyframes pas-jazda { to { background-position-x: calc(1.5rem * 1.41421 * 8); } }
 @keyframes dokrecanie { from { rotate: -240deg; scale: .3; opacity: 0; } to { rotate: 0deg; scale: 1; opacity: 1; } }

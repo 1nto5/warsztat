@@ -1,0 +1,28 @@
+---
+/**
+ * A small still map of the workshop's surroundings with a pin, and a link
+ * that opens directions in Google Maps. The picture is OpenStreetMap at
+ * zoom 15, centred on the workshop (53.4866, 20.9611), stitched once from
+ * tiles into src/assets/mapa.png; no map service loads on the page.
+ */
+import { Image } from "astro:assets";
+import mapa from "../assets/mapa.png";
+import { firma } from "../data/firma";
+---
+
+<div>
+  <a href={firma.maps} class="mapa" aria-label="Warsztat na mapie Google">
+    <Image src={mapa} alt="" widths={[480, 960]} sizes="(min-width: 48rem) 34rem, 100vw" loading="lazy" />
+    <svg class="mapa-pinezka" viewBox="0 0 40 52" aria-hidden="true">
+      <path d="M20 50 C 12 37 3 29 3 19 A 17 17 0 0 1 37 19 C 37 29 28 37 20 50 Z" fill="#ff1616" stroke="#111" stroke-width="3"></path>
+      <circle cx="20" cy="19" r="6.5" fill="#111"></circle>
+    </svg>
+  </a>
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+    <a href={firma.nawigacja} class="btn btn-line gap-2">
+      <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true" focusable="false"><path d="M21 3 3 10.5l7.2 2.3L12.5 20z" fill="currentColor"></path></svg>
+      Nawiguj
+    </a>
+    <a href="https://www.openstreetmap.org/copyright" class="text-xs text-muted">© autorzy OpenStreetMap</a>
+  </div>
+</div>
